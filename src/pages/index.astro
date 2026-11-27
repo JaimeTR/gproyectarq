@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 import {
   contacto, waLink, redes, logo, heroVideo, servicios, proyectos, categorias,
   clientes, pilares, proceso, fabricaImg,
@@ -12,94 +13,112 @@ const nav = [
   ['Fábrica', '#fabrica'],
   ['Contacto', '#contacto'],
 ];
+const pilarIcon = ['users', 'shield', 'factory', 'heart'] as const;
+const servIcon = { interiores: 'sofa', identidad: 'badge', muebles: 'hammer' } as const;
+const pasoIcon = ['ruler', 'factory', 'hammer', 'check'] as const;
+const redIcon = { Facebook: 'facebook', Instagram: 'instagram', TikTok: 'tiktok', LinkedIn: 'linkedin' } as const;
+const tiposProyecto = ['Oficina', 'Tienda / retail', 'Clínica', 'Stand / feria', 'Vivienda', 'Otro'];
 const year = new Date().getFullYear();
 ---
 <Base>
   <!-- CABECERA -->
-  <header id="top" class="fixed inset-x-0 top-0 z-50 transition-colors duration-300" data-header>
+  <header id="top" class="fixed inset-x-0 top-0 z-50 transition-all duration-300" data-header>
     <div class="container-x flex h-20 items-center justify-between gap-6">
-      <a href="#top" class="shrink-0" aria-label="GProyectArq, inicio">
+      <a href="#top" class="shrink-0 transition hover:opacity-80" aria-label="GProyectArq, inicio">
         <img src={logo} alt="GProyectArq" width="120" height="73" class="h-11 w-auto" />
       </a>
       <nav class="hidden items-center gap-8 lg:flex" aria-label="Principal">
-        {nav.map(([t, h]) => <a href={h} class="text-sm font-semibold text-white/85 transition hover:text-white">{t}</a>)}
+        {nav.map(([t, h]) => (
+          <a href={h} class="group relative py-2 text-[13px] font-bold uppercase tracking-wider text-white/85 transition hover:text-white">
+            {t}<span class="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded bg-brand transition-transform duration-300 group-hover:scale-x-100"></span>
+          </a>
+        ))}
       </nav>
-      <div class="flex items-center gap-3">
-        <a href={waLink()} target="_blank" rel="noopener" class="btn-primary hidden sm:inline-flex">Cotizar proyecto</a>
-        <button class="grid size-12 place-items-center rounded-full text-white lg:hidden" aria-label="Abrir menú" aria-expanded="false" data-menu-btn>
-          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
+      <div class="flex items-center gap-2">
+        <a href="#contacto" class="btn-primary hidden sm:inline-flex">Cotizar <Icon name="arrow" size={18} class="i-move" /></a>
+        <button class="grid size-12 place-items-center rounded-full text-white transition hover:bg-white/10 lg:hidden" aria-label="Abrir menú" aria-expanded="false" data-menu-btn>
+          <Icon name="menu" size={24} />
         </button>
       </div>
     </div>
     <div class="hidden border-t border-white/10 bg-ink lg:hidden" data-menu>
       <nav class="container-x flex flex-col py-4" aria-label="Móvil">
-        {nav.map(([t, h]) => <a href={h} class="py-3 text-lg font-semibold text-white">{t}</a>)}
-        <a href={waLink()} target="_blank" rel="noopener" class="btn-primary mt-3">Cotizar por WhatsApp</a>
+        {nav.map(([t, h]) => <a href={h} class="py-3 text-base font-bold uppercase tracking-wider text-white">{t}</a>)}
+        <a href="#contacto" class="btn-primary mt-3">Cotizar <Icon name="arrow" size={18} class="i-move" /></a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- HERO -->
+    <!-- HERO con video de fondo -->
     <section class="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-ink text-white">
-      <img src={proyectos[1].imagen} alt="" class="absolute inset-0 -z-20 size-full object-cover" fetchpriority="high" />
-      <video class="absolute inset-0 -z-20 hidden size-full object-cover" muted loop playsinline preload="none" data-src={heroVideo} data-hero-video></video>
-      <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/70 to-ink/30"></div>
+      <video class="absolute inset-0 -z-20 size-full object-cover" autoplay muted loop playsinline preload="metadata" poster={proyectos[1].imagen} data-hero-video>
+        <source src={heroVideo} type="video/mp4" />
+      </video>
+      <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/60 to-ink/25"></div>
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-brand-deep/60 via-transparent to-transparent"></div>
       <div class="container-x pb-14 pt-32 sm:pb-20">
-        <p class="mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium backdrop-blur">
-          <span class="size-2 rounded-full bg-brand"></span> Fábrica propia en Chorrillos, Lima
-        </p>
-        <h1 class="max-w-4xl text-4xl font-extrabold leading-[1.03] tracking-tight sm:text-6xl lg:text-7xl">
-          Diseñamos espacios, creamos experiencias
-        </h1>
-        <p class="mt-6 max-w-2xl text-lg text-white/80 sm:text-xl">
-          Transformamos oficinas, tiendas y clínicas con diseño de interiores, identidad corporativa y muebles a medida. Del plano a la instalación, con un solo equipo.
-        </p>
-        <div class="mt-9 flex flex-wrap gap-3">
-          <a href={waLink()} target="_blank" rel="noopener" class="btn-primary">Cotizar por WhatsApp</a>
-          <a href="#proyectos" class="btn-ghost">Ver proyectos</a>
+        <div class="hero-in">
+          <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur">
+            <span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-75"></span><span class="relative inline-flex size-2 rounded-full bg-brand"></span></span>
+            Fábrica propia en Chorrillos, Lima
+          </p>
+          <h1 class="max-w-4xl text-4xl font-extrabold uppercase leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
+            Diseñamos espacios, <span class="text-brand-light/90">creamos experiencias</span>
+          </h1>
+          <p class="mt-6 max-w-2xl text-lg text-white/80 sm:text-xl">
+            Diseño de interiores, identidad corporativa y muebles a medida para oficinas, tiendas y clínicas. Del plano a la instalación, con un solo equipo.
+          </p>
+          <div class="mt-9 flex flex-wrap gap-3">
+            <a href="#contacto" class="btn-primary">Cotizar <Icon name="arrow" size={18} class="i-move" /></a>
+            <a href="#proyectos" class="btn-ghost">Proyectos <Icon name="arrow-down" size={18} class="i-move i-down" /></a>
+          </div>
+          <dl class="mt-14 grid max-w-3xl grid-cols-2 gap-6 border-t border-white/15 pt-8 sm:grid-cols-4">
+            <div><dt class="text-xs font-semibold uppercase tracking-wider text-white/60">Experiencia</dt><dd class="mt-1 text-3xl font-extrabold">+10 años</dd></div>
+            <div><dt class="text-xs font-semibold uppercase tracking-wider text-white/60">Marcas atendidas</dt><dd class="mt-1 text-3xl font-extrabold">+20</dd></div>
+            <div><dt class="text-xs font-semibold uppercase tracking-wider text-white/60">Producción</dt><dd class="mt-1 text-3xl font-extrabold">Propia</dd></div>
+            <div><dt class="text-xs font-semibold uppercase tracking-wider text-white/60">Servicio</dt><dd class="mt-1 text-3xl font-extrabold">Integral</dd></div>
+          </dl>
         </div>
-        <dl class="mt-14 grid max-w-3xl grid-cols-2 gap-6 border-t border-white/15 pt-8 sm:grid-cols-4">
-          <div><dt class="text-sm text-white/60">Experiencia</dt><dd class="text-3xl font-bold">+10 años</dd></div>
-          <div><dt class="text-sm text-white/60">Marcas atendidas</dt><dd class="text-3xl font-bold">+20</dd></div>
-          <div><dt class="text-sm text-white/60">Producción</dt><dd class="text-3xl font-bold">Propia</dd></div>
-          <div><dt class="text-sm text-white/60">Servicio</dt><dd class="text-3xl font-bold">Integral</dd></div>
-        </dl>
       </div>
+      <button class="absolute bottom-6 right-6 hidden size-11 place-items-center rounded-full border border-white/25 bg-ink/40 text-white backdrop-blur transition hover:bg-white hover:text-ink sm:grid" aria-label="Pausar video" data-video-toggle>
+        <span data-ico-pause><Icon name="pause" size={16} /></span><span data-ico-play hidden><Icon name="play" size={16} /></span>
+      </button>
+      <a href="#nosotros" class="i-bounce absolute bottom-6 left-1/2 hidden -translate-x-1/2 text-white/70 hover:text-white md:block" aria-label="Bajar"><Icon name="arrow-down" size={26} /></a>
     </section>
 
     <!-- CLIENTES -->
     <section class="border-b border-ink/5 bg-white py-10" aria-label="Clientes">
-      <div class="container-x">
-        <p class="mb-6 text-center text-sm font-semibold text-steel">Marcas que confían en nosotros</p>
-      </div>
+      <p class="mb-6 text-center text-xs font-bold uppercase tracking-[.2em] text-steel">Marcas que confían en nosotros</p>
       <div class="marquee overflow-hidden">
         <div class="marquee-track flex w-max items-center gap-14">
           {[...clientes, ...clientes].map((c, i) => (
-            <img src={c} alt={i < clientes.length ? `Cliente ${i + 1}` : ''} aria-hidden={i >= clientes.length ? 'true' : undefined} loading="lazy" class="h-14 w-auto max-w-[140px] object-contain opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0" />
+            <img src={c} alt={i < clientes.length ? `Cliente ${i + 1}` : ''} aria-hidden={i >= clientes.length ? 'true' : undefined} loading="lazy" class="h-14 w-auto max-w-[140px] object-contain opacity-60 grayscale transition duration-300 hover:scale-110 hover:opacity-100 hover:grayscale-0" />
           ))}
         </div>
       </div>
     </section>
 
     <!-- NOSOTROS -->
-    <section id="nosotros" class="bg-white py-20 sm:py-28">
-      <div class="container-x grid items-center gap-14 lg:grid-cols-2">
-        <div class="reveal">
-          <p class="eyebrow">Quiénes somos</p>
-          <h2 class="h2 mt-3">Un equipo que diseña, fabrica e instala</h2>
+    <section id="nosotros" class="bg-blueprint relative overflow-hidden bg-white py-20 sm:py-28">
+      <div class="blob -right-40 -top-40 size-[28rem] bg-brand/15"></div>
+      <div class="container-x relative grid items-center gap-14 lg:grid-cols-2">
+        <div class="reveal" data-anim="left">
+          <p class="eyebrow"><span class="h-0.5 w-8 bg-brand"></span>Quiénes somos</p>
+          <h2 class="h2 mt-4">Un equipo que diseña, fabrica e instala</h2>
           <p class="mt-6 text-lg text-steel">
             GProyectArq SAC es una empresa especializada en el diseño, producción, ensamblaje e instalación de mobiliario comercial, corporativo y residencial. Somos una empresa familiar fundada por padre e hijo, con más de 10 años de trabajo.
           </p>
           <p class="mt-4 text-lg text-steel">
-            Nuestro equipo de arquitectos, diseñadores, constructores y carpinteros cuida cada acabado, y nuestra fábrica propia nos permite ofrecer precios muy competitivos.
+            Arquitectos, diseñadores, constructores y carpinteros cuidan cada acabado, y nuestra fábrica propia nos permite ofrecer precios muy competitivos.
           </p>
+          <a href="#servicios" class="btn-outline mt-8">Servicios <Icon name="arrow" size={18} class="i-move" /></a>
         </div>
         <div class="grid gap-4 sm:grid-cols-2">
           {pilares.map((p, i) => (
-            <div class="reveal rounded-3xl bg-mist p-7" style={`transition-delay:${i * 80}ms`}>
-              <div class="mb-5 grid size-12 place-items-center rounded-2xl bg-brand text-white">
-                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 9 16.5 18 6.5" /></svg>
+            <div class="reveal group rounded-3xl border border-ink/5 bg-white/80 p-7 shadow-sm backdrop-blur transition duration-300 hover:-translate-y-1.5 hover:border-brand/30 hover:shadow-xl hover:shadow-brand/10" data-anim="zoom" style={`transition-delay:${i * 90}ms`}>
+              <div class="mb-5 grid size-12 place-items-center rounded-2xl bg-brand-light text-brand transition duration-300 group-hover:rotate-6 group-hover:bg-brand group-hover:text-white">
+                <Icon name={pilarIcon[i]} size={22} />
               </div>
               <h3 class="text-lg font-bold">{p.titulo}</h3>
               <p class="mt-2 text-steel">{p.texto}</p>
@@ -110,31 +129,34 @@ const year = new Date().getFullYear();
     </section>
 
     <!-- SERVICIOS -->
-    <section id="servicios" class="bg-ink py-20 text-white sm:py-28">
-      <div class="container-x">
+    <section id="servicios" class="bg-dots-light relative overflow-hidden bg-ink py-20 text-white sm:py-28">
+      <div class="blob -left-40 top-20 size-[30rem] bg-brand/25"></div>
+      <div class="container-x relative">
         <div class="reveal flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p class="eyebrow">Servicios</p>
-            <h2 class="h2 mt-3 max-w-2xl">Soluciones completas para tu espacio</h2>
+            <p class="eyebrow"><span class="h-0.5 w-8 bg-brand"></span>Servicios</p>
+            <h2 class="h2 mt-4 max-w-2xl">Soluciones completas para tu espacio</h2>
           </div>
-          <a href={contacto.brochure} target="_blank" class="btn-ghost">Descargar brochure</a>
+          <a href={contacto.brochure} target="_blank" class="btn-ghost">Brochure <Icon name="download" size={18} class="i-move i-down" /></a>
         </div>
         <div class="mt-14 grid gap-6 md:grid-cols-3">
           {servicios.map((s, i) => (
-            <article class="reveal group overflow-hidden rounded-3xl bg-graphite" style={`transition-delay:${i * 100}ms`}>
-              <div class="aspect-[4/3] overflow-hidden">
-                <img src={s.imagen} alt={s.titulo} loading="lazy" class="size-full object-cover transition duration-700 group-hover:scale-105" />
+            <article class="reveal group flex flex-col overflow-hidden rounded-3xl border border-white/5 bg-graphite transition duration-500 hover:-translate-y-2 hover:border-brand/40 hover:shadow-2xl hover:shadow-brand/20" style={`transition-delay:${i * 100}ms`}>
+              <div class="relative aspect-[4/3] overflow-hidden">
+                <img src={s.imagen} alt={s.titulo} loading="lazy" class="size-full object-cover transition duration-700 group-hover:scale-110" />
+                <span class="absolute inset-0 bg-brand/0 transition duration-500 group-hover:bg-brand/25"></span>
+                <span class="absolute left-5 top-5 grid size-12 place-items-center rounded-2xl bg-white text-brand shadow-lg transition duration-500 group-hover:bg-brand group-hover:text-white"><Icon name={servIcon[s.id as keyof typeof servIcon]} size={22} /></span>
               </div>
-              <div class="p-7">
-                <h3 class="text-xl font-bold">{s.titulo}</h3>
+              <div class="flex flex-1 flex-col p-7">
+                <h3 class="text-xl font-extrabold uppercase tracking-tight">{s.titulo}</h3>
                 <p class="mt-3 text-white/70">{s.resumen}</p>
-                <ul class="mt-5 space-y-2">
+                <ul class="mt-5 space-y-2.5">
                   {s.puntos.map((p) => (
-                    <li class="flex items-center gap-3 text-sm text-white/85"><span class="size-1.5 rounded-full bg-brand"></span>{p}</li>
+                    <li class="flex items-center gap-3 text-sm text-white/85"><span class="grid size-5 place-items-center rounded-full bg-brand/20 text-brand-light"><Icon name="check" size={12} stroke={3} /></span>{p}</li>
                   ))}
                 </ul>
-                <a href={waLink(`Hola GProyectArq, quiero cotizar: ${s.titulo}.`)} target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 font-semibold text-brand-light hover:text-white">
-                  Cotizar servicio <span aria-hidden="true">→</span>
+                <a href="#contacto" data-servicio={s.titulo} class="mt-auto inline-flex items-center gap-2 pt-7 text-sm font-bold uppercase tracking-wide text-brand-light transition hover:text-white">
+                  Cotizar <Icon name="arrow" size={16} class="i-move" />
                 </a>
               </div>
             </article>
@@ -144,15 +166,19 @@ const year = new Date().getFullYear();
     </section>
 
     <!-- PROCESO -->
-    <section class="bg-brand py-20 text-white sm:py-24">
-      <div class="container-x">
+    <section class="relative overflow-hidden bg-gradient-to-br from-brand to-brand-deep py-20 text-white sm:py-24">
+      <div class="grid-white absolute inset-0"></div>
+      <div class="container-x relative">
         <h2 class="h2 reveal max-w-2xl">Del diseño a la instalación, sin intermediarios</h2>
-        <ol class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <ol class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {proceso.map((p, i) => (
-            <li class="reveal border-t border-white/30 pt-6" style={`transition-delay:${i * 80}ms`}>
-              <span class="text-sm font-semibold text-white/70">Paso {i + 1}</span>
-              <h3 class="mt-2 text-2xl font-bold">{p.paso}</h3>
-              <p class="mt-3 text-white/85">{p.texto}</p>
+            <li class="reveal group rounded-3xl border border-white/15 bg-white/5 p-6 backdrop-blur transition duration-300 hover:-translate-y-1.5 hover:bg-white/10" style={`transition-delay:${i * 90}ms`}>
+              <div class="flex items-center justify-between">
+                <span class="grid size-12 place-items-center rounded-2xl bg-white text-brand transition duration-300 group-hover:scale-110"><Icon name={pasoIcon[i]} size={22} /></span>
+                <span class="text-4xl font-extrabold text-white/20">0{i + 1}</span>
+              </div>
+              <h3 class="mt-5 text-xl font-extrabold uppercase">{p.paso}</h3>
+              <p class="mt-2 text-white/85">{p.texto}</p>
             </li>
           ))}
         </ol>
@@ -160,31 +186,33 @@ const year = new Date().getFullYear();
     </section>
 
     <!-- PROYECTOS -->
-    <section id="proyectos" class="bg-white py-20 sm:py-28">
-      <div class="container-x">
+    <section id="proyectos" class="relative overflow-hidden bg-white py-20 sm:py-28">
+      <div class="bg-dots fade-mask-b absolute inset-x-0 top-0 h-80"></div>
+      <div class="container-x relative">
         <div class="reveal flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p class="eyebrow">Proyectos</p>
-            <h2 class="h2 mt-3">Trabajos que hablan por nosotros</h2>
+            <p class="eyebrow"><span class="h-0.5 w-8 bg-brand"></span>Proyectos</p>
+            <h2 class="h2 mt-4">Trabajos que hablan por nosotros</h2>
           </div>
           <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar proyectos">
-            <button class="filter rounded-full border border-ink/15 px-5 py-2.5 text-sm font-semibold transition aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white" aria-pressed="true" data-filter="all">Todos</button>
+            <button class="rounded-full border border-ink/15 bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-wide transition hover:border-brand hover:text-brand aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white" aria-pressed="true" data-filter="all">Todos</button>
             {Object.entries(categorias).map(([k, v]) => (
-              <button class="filter rounded-full border border-ink/15 px-5 py-2.5 text-sm font-semibold transition hover:border-brand aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white" aria-pressed="false" data-filter={k}>{v}</button>
+              <button class="rounded-full border border-ink/15 bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-wide transition hover:border-brand hover:text-brand aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white" aria-pressed="false" data-filter={k}>{v}</button>
             ))}
           </div>
         </div>
         <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-grid>
           {proyectos.map((p, i) => (
             <button
-              class:list={['project group relative overflow-hidden rounded-3xl bg-mist text-left', i === 0 ? 'sm:col-span-2 sm:row-span-2' : i === 5 ? 'sm:col-span-2' : '']}
-              data-cat={p.cat} data-src={p.imagen} data-title={`${p.cliente} · ${p.trabajo}`}
+              class:list={['project reveal group relative overflow-hidden rounded-3xl bg-mist text-left transition duration-500 hover:shadow-2xl hover:shadow-ink/20', i === 0 ? 'sm:col-span-2 sm:row-span-2' : i === 5 ? 'sm:col-span-2' : '']}
+              data-anim="zoom" data-cat={p.cat} data-src={p.imagen} data-title={`${p.cliente} · ${p.trabajo}`}
             >
-              <img src={p.imagen} alt={`${p.cliente}: ${p.trabajo}`} loading="lazy" class:list={['aspect-square size-full object-cover transition duration-700 group-hover:scale-105', i === 5 && 'sm:aspect-auto']} />
-              <span class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent"></span>
-              <span class="absolute inset-x-0 bottom-0 p-5 text-white">
-                <span class="block text-xs font-semibold text-brand-light">{categorias[p.cat]}</span>
-                <span class="mt-1 block text-lg font-bold leading-tight">{p.cliente}</span>
+              <img src={p.imagen} alt={`${p.cliente}: ${p.trabajo}`} loading="lazy" class:list={['aspect-square size-full object-cover transition duration-700 group-hover:scale-110', i === 5 && 'sm:aspect-auto']} />
+              <span class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent transition duration-500 group-hover:from-brand-deep/95 group-hover:via-brand/30"></span>
+              <span class="absolute right-4 top-4 grid size-11 scale-75 place-items-center rounded-full bg-white text-brand opacity-0 transition duration-500 group-hover:scale-100 group-hover:opacity-100"><Icon name="arrow" size={18} class="-rotate-45" /></span>
+              <span class="absolute inset-x-0 bottom-0 p-5 text-white transition duration-500 group-hover:-translate-y-1">
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-light">{categorias[p.cat]}</span>
+                <span class="mt-1 block text-lg font-extrabold uppercase leading-tight">{p.cliente}</span>
                 <span class="block text-sm text-white/80">{p.trabajo}</span>
               </span>
             </button>
@@ -196,17 +224,17 @@ const year = new Date().getFullYear();
     <!-- FÁBRICA -->
     <section id="fabrica" class="relative isolate overflow-hidden bg-graphite py-24 text-white sm:py-32">
       <img src={fabricaImg} alt="" loading="lazy" class="absolute inset-0 -z-20 size-full object-cover" />
-      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/85 to-ink/30"></div>
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/85 to-brand-deep/40"></div>
       <div class="container-x">
-        <div class="reveal max-w-xl">
-          <p class="eyebrow">Nuestra fábrica</p>
-          <h2 class="h2 mt-3">Fabricamos nosotros mismos, por eso cuidamos cada detalle</h2>
+        <div class="reveal max-w-xl" data-anim="left">
+          <p class="eyebrow"><span class="h-0.5 w-8 bg-brand"></span>Nuestra fábrica</p>
+          <h2 class="h2 mt-4">Fabricamos nosotros mismos</h2>
           <p class="mt-6 text-lg text-white/80">
             Contamos con una fábrica moderna y equipada en Chorrillos. Somos especialistas en muebles a medida y producción en serie, con trato personalizado y la mejor calidad al mejor precio.
           </p>
           <ul class="mt-8 grid gap-3 sm:grid-cols-2">
             {['Producción en serie', 'Piezas a medida', 'Control de calidad', 'Precios de fábrica'].map((t) => (
-              <li class="flex items-center gap-3 font-semibold"><span class="grid size-6 place-items-center rounded-full bg-brand text-xs">✓</span>{t}</li>
+              <li class="flex items-center gap-3 font-semibold"><span class="grid size-7 place-items-center rounded-full bg-brand"><Icon name="check" size={14} stroke={3} /></span>{t}</li>
             ))}
           </ul>
         </div>
@@ -214,132 +242,327 @@ const year = new Date().getFullYear();
     </section>
 
     <!-- CONTACTO -->
-    <section id="contacto" class="bg-mist py-20 sm:py-28">
-      <div class="container-x grid gap-12 lg:grid-cols-[1fr_1.1fr]">
-        <div class="reveal">
-          <p class="eyebrow">Contacto</p>
-          <h2 class="h2 mt-3">Cuéntanos tu proyecto</h2>
-          <p class="mt-5 text-lg text-steel">Te respondemos por WhatsApp con una primera propuesta. Si prefieres, llámanos o escríbenos.</p>
-          <dl class="mt-10 grid gap-6 sm:grid-cols-2">
-            <div><dt class="text-sm font-semibold text-steel">Celular / WhatsApp</dt><dd class="mt-1 text-lg font-bold"><a href={`tel:+51${contacto.celular.replace(/\s/g, '')}`} class="hover:text-brand">{contacto.celular}</a></dd></div>
-            <div><dt class="text-sm font-semibold text-steel">Teléfono fijo</dt><dd class="mt-1 text-lg font-bold"><a href="tel:+5114383531" class="hover:text-brand">{contacto.fijo}</a></dd></div>
-            <div><dt class="text-sm font-semibold text-steel">Correo</dt><dd class="mt-1 text-lg font-bold break-all"><a href={`mailto:${contacto.correo}`} class="hover:text-brand">{contacto.correo}</a></dd></div>
-            <div><dt class="text-sm font-semibold text-steel">Dirección</dt><dd class="mt-1 text-lg font-bold"><a href={contacto.mapa} target="_blank" rel="noopener" class="hover:text-brand">{contacto.direccion}</a></dd></div>
-            <div class="sm:col-span-2"><dt class="text-sm font-semibold text-steel">Horario de atención</dt>
-              <dd class="mt-1 space-y-1">{contacto.horario.map(([d, h]) => <p class="flex justify-between gap-4 border-b border-ink/10 py-2"><span>{d}</span><span class="whitespace-nowrap font-semibold">{h}</span></p>)}</dd>
+    <section id="contacto" class="bg-blueprint relative overflow-hidden bg-mist py-20 sm:py-28">
+      <div class="blob -left-32 top-10 size-96 bg-brand/15"></div>
+      <div class="blob -bottom-40 right-0 size-[28rem] bg-brand/10"></div>
+      <div class="container-x relative grid gap-12 lg:grid-cols-[.85fr_1.15fr]">
+        <div class="reveal" data-anim="left">
+          <p class="eyebrow"><span class="h-0.5 w-8 bg-brand"></span>Contacto</p>
+          <h2 class="h2 mt-4">Cuéntanos tu proyecto</h2>
+          <p class="mt-5 text-lg text-steel">Completa el formulario y un asesor te contactará por el medio que prefieras con una primera propuesta.</p>
+          <ul class="mt-10 space-y-3">
+            {[
+              ['phone', 'Celular / WhatsApp', contacto.celular, `tel:+51${contacto.celular.replace(/\s/g, '')}`],
+              ['phone', 'Teléfono fijo', contacto.fijo, 'tel:+5114383531'],
+              ['mail', 'Correo', contacto.correo, `mailto:${contacto.correo}`],
+              ['pin', 'Dirección', contacto.direccion, contacto.mapa],
+            ].map(([ic, label, val, href]) => (
+              <li>
+                <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener" class="group flex items-center gap-4 rounded-2xl border border-ink/5 bg-white/80 p-4 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-lg hover:shadow-brand/10">
+                  <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-light text-brand transition group-hover:bg-brand group-hover:text-white"><Icon name={ic as 'phone'} size={20} /></span>
+                  <span class="min-w-0"><span class="block text-xs font-semibold uppercase tracking-wider text-steel">{label}</span><span class="block break-words font-bold">{val}</span></span>
+                  <Icon name="arrow" size={18} class="i-move ml-auto shrink-0 text-steel/50 group-hover:text-brand" />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div class="mt-6 flex gap-4 rounded-2xl bg-ink p-5 text-white">
+            <Icon name="clock" size={22} class="mt-0.5 shrink-0 text-brand-light" />
+            <div class="w-full text-sm">
+              <p class="font-bold uppercase tracking-wider">Horario de atención</p>
+              {contacto.horario.map(([d, h]) => <p class="mt-1.5 flex justify-between gap-4 text-white/80"><span>{d}</span><span class="whitespace-nowrap font-semibold text-white">{h}</span></p>)}
             </div>
-          </dl>
-        </div>
-        <form class="reveal rounded-3xl bg-white p-7 shadow-xl shadow-ink/5 sm:p-10" data-form novalidate>
-          <div class="grid gap-5 sm:grid-cols-2">
-            <label class="block"><span class="text-sm font-semibold">Nombre y apellido</span>
-              <input name="nombre" required autocomplete="name" class="mt-2 h-12 w-full rounded-xl border border-ink/15 px-4 text-base outline-none focus:border-brand focus:ring-2 focus:ring-brand/20" /></label>
-            <label class="block"><span class="text-sm font-semibold">Celular</span>
-              <input name="celular" type="tel" autocomplete="tel" class="mt-2 h-12 w-full rounded-xl border border-ink/15 px-4 text-base outline-none focus:border-brand focus:ring-2 focus:ring-brand/20" /></label>
-            <label class="block sm:col-span-2"><span class="text-sm font-semibold">Servicio</span>
-              <select name="servicio" class="mt-2 h-12 w-full rounded-xl border border-ink/15 bg-white px-4 text-base outline-none focus:border-brand focus:ring-2 focus:ring-brand/20">
-                {servicios.map((s) => <option>{s.titulo}</option>)}
-                <option>Otro</option>
-              </select></label>
-            <label class="block sm:col-span-2"><span class="text-sm font-semibold">Mensaje</span>
-              <textarea name="mensaje" rows="4" required class="mt-2 w-full rounded-xl border border-ink/15 px-4 py-3 text-base outline-none focus:border-brand focus:ring-2 focus:ring-brand/20" placeholder="Ej.: Necesitamos amoblar una oficina de 120 m² en San Isidro."></textarea></label>
           </div>
-          <p class="mt-4 hidden text-sm font-semibold text-red-600" data-form-error>Completa tu nombre y un mensaje.</p>
-          <button class="btn-primary mt-6 w-full">Enviar por WhatsApp</button>
-          <p class="mt-4 text-center text-xs text-steel">Al enviar aceptas nuestra <a href="/politicasdeprivacidad.html" class="underline">política de privacidad</a>.</p>
+        </div>
+
+        <form class="reveal relative rounded-[2rem] border border-white bg-white/90 p-6 shadow-2xl shadow-brand/10 backdrop-blur sm:p-10" data-anim="right" data-form novalidate>
+          <div data-form-body>
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-[.2em] text-brand">Solicitud de cotización</p>
+                <p class="mt-1 text-2xl font-extrabold uppercase tracking-tight">Hablemos de tu espacio</p>
+              </div>
+              <span class="hidden rounded-full bg-brand-light px-3 py-1 text-xs font-bold text-brand sm:block" data-progress>0/4</span>
+            </div>
+            <div class="mt-3 h-1 overflow-hidden rounded-full bg-ink/5"><div class="h-full w-0 rounded-full bg-brand transition-all duration-500" data-progress-bar></div></div>
+
+            <fieldset class="mt-7">
+              <legend class="text-sm font-bold">¿Qué servicio necesitas? <span class="text-brand">*</span></legend>
+              <div class="group-err mt-3" data-group="servicio">
+                <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {[...servicios.map((s) => s.titulo), 'Varios'].map((s) => (
+                    <label class="chip relative"><input type="radio" name="servicio" value={s} /><span class="justify-center text-center">{s}</span></label>
+                  ))}
+                </div>
+                <p class="err">Elige un servicio.</p>
+              </div>
+            </fieldset>
+
+            <fieldset class="mt-6">
+              <legend class="text-sm font-bold">Tipo de proyecto</legend>
+              <div class="mt-3 flex flex-wrap gap-2">
+                {tiposProyecto.map((t) => <label class="chip relative"><input type="radio" name="tipo" value={t} /><span>{t}</span></label>)}
+              </div>
+            </fieldset>
+
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="f-nombre" class="mb-1.5 block text-sm font-bold">Nombre y apellido <span class="text-brand">*</span></label>
+                <div class="field"><Icon name="user" size={18} /><input id="f-nombre" name="nombre" class="input" autocomplete="name" placeholder="Ej.: María Pérez" data-rule="nombre" /></div>
+                <p class="err">Escribe tu nombre y apellido.</p>
+              </div>
+              <div>
+                <label for="f-cel" class="mb-1.5 block text-sm font-bold">Celular <span class="text-brand">*</span></label>
+                <div class="field"><Icon name="phone" size={18} /><input id="f-cel" name="celular" type="tel" inputmode="numeric" maxlength="11" class="input" autocomplete="tel-national" placeholder="9XX XXX XXX" data-rule="celular" /></div>
+                <p class="err">Ingresa un celular de 9 dígitos que empiece con 9.</p>
+              </div>
+              <div>
+                <label for="f-mail" class="mb-1.5 block text-sm font-bold">Correo</label>
+                <div class="field"><Icon name="mail" size={18} /><input id="f-mail" name="correo" type="email" class="input" autocomplete="email" placeholder="tu@empresa.com" data-rule="correo" /></div>
+                <p class="err">Revisa el formato del correo.</p>
+              </div>
+              <div>
+                <label for="f-emp" class="mb-1.5 block text-sm font-bold">Empresa</label>
+                <div class="field"><Icon name="building" size={18} /><input id="f-emp" name="empresa" class="input" autocomplete="organization" placeholder="Opcional" /></div>
+              </div>
+              <div>
+                <label for="f-area" class="mb-1.5 block text-sm font-bold">Área aproximada</label>
+                <div class="field"><Icon name="ruler" size={18} />
+                  <select id="f-area" name="area" class="input appearance-none">
+                    <option value="">Selecciona</option><option>Menos de 50 m²</option><option>50 a 150 m²</option><option>150 a 500 m²</option><option>Más de 500 m²</option><option>No lo sé aún</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="f-plazo" class="mb-1.5 block text-sm font-bold">¿Para cuándo?</label>
+                <div class="field"><Icon name="clock" size={18} />
+                  <select id="f-plazo" name="plazo" class="input appearance-none">
+                    <option value="">Selecciona</option><option>Lo antes posible</option><option>En 1 a 3 meses</option><option>En más de 3 meses</option><option>Solo estoy cotizando</option>
+                  </select>
+                </div>
+              </div>
+              <div class="sm:col-span-2">
+                <label for="f-dist" class="mb-1.5 block text-sm font-bold">Distrito o ciudad del proyecto</label>
+                <div class="field"><Icon name="pin" size={18} /><input id="f-dist" name="distrito" class="input" placeholder="Ej.: San Isidro, Lima" /></div>
+              </div>
+              <div class="sm:col-span-2">
+                <label for="f-msg" class="mb-1.5 block text-sm font-bold">Cuéntanos más <span class="text-brand">*</span></label>
+                <div class="field area"><Icon name="message" size={18} /><textarea id="f-msg" name="mensaje" rows="4" maxlength="800" class="input" placeholder="Ej.: Necesitamos amoblar una oficina con 20 puestos y una sala de reuniones." data-rule="mensaje"></textarea></div>
+                <p class="err">Cuéntanos un poco más (mínimo 15 caracteres).</p>
+              </div>
+            </div>
+
+            <fieldset class="mt-6">
+              <legend class="text-sm font-bold">¿Cómo prefieres que te contactemos?</legend>
+              <div class="mt-3 grid grid-cols-3 gap-2">
+                {[['WhatsApp', 'message'], ['Llamada', 'phone'], ['Correo', 'mail']].map(([v, ic], i) => (
+                  <label class="chip relative"><input type="radio" name="via" value={v} checked={i === 0} /><span class="justify-center"><Icon name={ic as 'mail'} size={16} />{v}</span></label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="group-err mt-6" data-group="acepto">
+              <label class="flex cursor-pointer items-start gap-3 text-sm text-steel">
+                <input type="checkbox" name="acepto" class="mt-0.5 size-5 shrink-0 cursor-pointer accent-brand" />
+                <span>Acepto la <a href="/politicasdeprivacidad.html" class="font-semibold text-brand underline-offset-2 hover:underline">política de privacidad</a> y que me contacten sobre mi solicitud.</span>
+              </label>
+              <p class="err">Debes aceptar para continuar.</p>
+            </div>
+
+            <button class="btn-primary mt-7 h-14 w-full text-base">Enviar <Icon name="send" size={18} class="i-move" /></button>
+            <p class="mt-3 text-center text-xs text-steel">Los campos con <span class="text-brand">*</span> son obligatorios.</p>
+          </div>
+
+          <div class="hidden py-10 text-center" data-form-ok>
+            <div class="mx-auto grid size-20 place-items-center rounded-full bg-brand text-white shadow-xl shadow-brand/30"><Icon name="check" size={36} stroke={3} /></div>
+            <p class="mt-6 text-2xl font-extrabold uppercase">¡Solicitud lista!</p>
+            <p class="mx-auto mt-3 max-w-sm text-steel" data-form-ok-text>Abrimos WhatsApp con tu mensaje. Si no se abrió, usa el botón.</p>
+            <div class="mt-7 flex flex-wrap justify-center gap-3">
+              <a href="#" target="_blank" rel="noopener" class="btn-primary" data-form-ok-link>Abrir <Icon name="arrow" size={18} class="i-move" /></a>
+              <button type="button" class="btn-outline" data-form-reset>Nueva</button>
+            </div>
+          </div>
         </form>
       </div>
     </section>
   </main>
 
-  <!-- PIE -->
-  <footer class="bg-ink py-14 text-white/70">
-    <div class="container-x grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
-      <div>
-        <img src={logo} alt="GProyectArq" width="120" height="73" loading="lazy" class="h-12 w-auto" />
-        <p class="mt-5 max-w-sm">Diseño de interiores, identidad corporativa y muebles a medida en Lima, Perú.</p>
-      </div>
-      <div>
-        <p class="font-semibold text-white">Navegación</p>
-        <ul class="mt-4 space-y-2">{nav.map(([t, h]) => <li><a href={h} class="hover:text-white">{t}</a></li>)}</ul>
-      </div>
-      <div>
-        <p class="font-semibold text-white">Síguenos</p>
-        <ul class="mt-4 space-y-2">{redes.map((r) => <li><a href={r.url} target="_blank" rel="noopener" class="hover:text-white">{r.nombre}</a></li>)}</ul>
+  <!-- PIE DE PÁGINA -->
+  <footer class="relative overflow-hidden bg-ink text-white/70">
+    <div class="container-x relative z-10 pt-16">
+      <div class="reveal relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand to-brand-deep p-8 text-white sm:p-12">
+        <div class="grid-white absolute inset-0"></div>
+        <div class="relative flex flex-wrap items-center justify-between gap-6">
+          <div>
+            <p class="text-2xl font-extrabold uppercase tracking-tight sm:text-3xl">¿Tienes un proyecto en mente?</p>
+            <p class="mt-2 text-white/80">Diseñamos, fabricamos e instalamos. Escríbenos hoy.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="#contacto" class="btn bg-white text-brand shadow-lg hover:-translate-y-0.5 hover:bg-ink hover:text-white">Cotizar <Icon name="arrow" size={18} class="i-move" /></a>
+            <a href={waLink()} target="_blank" rel="noopener" class="btn-ghost">WhatsApp <Icon name="message" size={18} /></a>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="container-x mt-12 flex flex-wrap justify-between gap-4 border-t border-white/10 pt-6 text-sm">
-      <p>© {year} GProyectArq SAC. Todos los derechos reservados.</p>
-      <p class="flex gap-5"><a href="/politicasdeprivacidad.html" class="hover:text-white">Privacidad</a><a href="/terminosycondiciones.html" class="hover:text-white">Términos</a></p>
+    <div class="bg-dots-light">
+      <div class="container-x grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
+        <div>
+          <img src={logo} alt="GProyectArq" width="120" height="73" loading="lazy" class="h-12 w-auto" />
+          <p class="mt-5 max-w-xs">Diseño de interiores, identidad corporativa y muebles a medida con fábrica propia en Lima, Perú.</p>
+          <div class="mt-6 flex gap-2">
+            {redes.map((r) => (
+              <a href={r.url} target="_blank" rel="noopener" aria-label={r.nombre} class="grid size-11 place-items-center rounded-full border border-white/10 text-white transition duration-300 hover:-translate-y-1 hover:border-brand hover:bg-brand">
+                <Icon name={redIcon[r.nombre as keyof typeof redIcon]} size={18} />
+              </a>
+            ))}
+          </div>
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[.2em] text-white">Servicios</p>
+          <ul class="mt-5 space-y-3">{servicios.map((s) => <li><a href="#servicios" class="group inline-flex items-center gap-2 transition hover:text-white"><span class="h-px w-0 bg-brand transition-all group-hover:w-4"></span>{s.titulo}</a></li>)}</ul>
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[.2em] text-white">Empresa</p>
+          <ul class="mt-5 space-y-3">{nav.map(([t, h]) => <li><a href={h} class="group inline-flex items-center gap-2 transition hover:text-white"><span class="h-px w-0 bg-brand transition-all group-hover:w-4"></span>{t}</a></li>)}</ul>
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[.2em] text-white">Contacto</p>
+          <ul class="mt-5 space-y-3.5 text-sm">
+            <li class="flex gap-3"><Icon name="phone" size={18} class="shrink-0 text-brand" /><span><a href={`tel:+51${contacto.celular.replace(/\s/g, '')}`} class="hover:text-white">{contacto.celular}</a> · <a href="tel:+5114383531" class="hover:text-white">{contacto.fijo}</a></span></li>
+            <li class="flex gap-3"><Icon name="mail" size={18} class="shrink-0 text-brand" /><a href={`mailto:${contacto.correo}`} class="break-all hover:text-white">{contacto.correo}</a></li>
+            <li class="flex gap-3"><Icon name="pin" size={18} class="shrink-0 text-brand" /><a href={contacto.mapa} target="_blank" rel="noopener" class="hover:text-white">{contacto.direccion}</a></li>
+            <li class="flex gap-3"><Icon name="clock" size={18} class="shrink-0 text-brand" /><span>L–V 9:00–17:00 · Sáb 9:00–13:00</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/10">
+        <div class="container-x flex flex-wrap items-center justify-between gap-4 py-6 text-sm">
+          <p>© {year} GProyectArq SAC. Todos los derechos reservados.</p>
+          <p class="flex items-center gap-5">
+            <a href="/politicasdeprivacidad.html" class="hover:text-white">Privacidad</a>
+            <a href="/terminosycondiciones.html" class="hover:text-white">Términos</a>
+            <a href="#top" class="grid size-10 place-items-center rounded-full bg-white/5 text-white transition hover:-translate-y-1 hover:bg-brand" aria-label="Volver arriba"><Icon name="arrow" size={16} class="-rotate-90" /></a>
+          </p>
+        </div>
+      </div>
     </div>
   </footer>
 
   <!-- WhatsApp flotante -->
-  <a href={waLink()} target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" class="fixed bottom-5 right-5 z-40 grid size-14 place-items-center rounded-full bg-[#25d366] text-white shadow-lg shadow-black/20 transition hover:scale-105">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+  <a href={waLink()} target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" class="i-pulse fixed bottom-5 right-5 z-40 grid size-14 place-items-center rounded-full bg-[#25d366] text-white shadow-lg shadow-black/20 transition duration-300 hover:rotate-6 hover:scale-110">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
   </a>
 
   <!-- Visor de proyectos -->
-  <dialog class="m-auto max-h-[92vh] max-w-5xl rounded-3xl bg-ink p-0 text-white backdrop:bg-ink/80" data-lightbox>
+  <dialog class="m-auto max-h-[92vh] max-w-5xl overflow-hidden rounded-3xl bg-ink p-0 text-white backdrop:bg-ink/85 backdrop:backdrop-blur-sm" data-lightbox>
     <img alt="" class="max-h-[80vh] w-full object-contain" data-lightbox-img />
     <div class="flex items-center justify-between gap-4 p-5">
-      <p class="font-semibold" data-lightbox-title></p>
-      <button class="btn-ghost min-h-10 px-4" data-lightbox-close>Cerrar</button>
+      <p class="font-bold uppercase" data-lightbox-title></p>
+      <button class="btn-ghost min-h-10 px-4" data-lightbox-close>Cerrar <Icon name="close" size={16} /></button>
     </div>
   </dialog>
 
-  <script define:vars={{ wa: contacto.whatsapp }}>
+  <script define:vars={{ wa: contacto.whatsapp, correo: contacto.correo }}>
     {
-      const header = document.querySelector('[data-header]');
-      const onScroll = () => header.classList.toggle('bg-ink/95', scrollY > 40);
-      addEventListener('scroll', onScroll, { passive: true }); onScroll();
-      header.classList.add('backdrop-blur');
-
-      const btn = document.querySelector('[data-menu-btn]');
-      const menu = document.querySelector('[data-menu]');
-      btn.addEventListener('click', () => {
-        const open = menu.classList.toggle('hidden') === false;
-        btn.setAttribute('aria-expanded', String(open));
-        header.classList.toggle('bg-ink', open);
-      });
-      menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); }));
-
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => [...r.querySelectorAll(s)];
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const video = document.querySelector('[data-hero-video]');
-      if (video && !reduce && matchMedia('(min-width: 900px)').matches) {
-        video.src = video.dataset.src;
-        video.addEventListener('canplay', () => { video.classList.remove('hidden'); video.play().catch(() => {}); }, { once: true });
-      }
 
-      const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.12 });
-      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+      // Cabecera
+      const header = $('[data-header]');
+      const onScroll = () => { const s = scrollY > 40; header.classList.toggle('bg-ink/90', s); header.classList.toggle('backdrop-blur-md', s); header.classList.toggle('shadow-lg', s); };
+      addEventListener('scroll', onScroll, { passive: true }); onScroll();
+      const btn = $('[data-menu-btn]'); const menu = $('[data-menu]');
+      btn.addEventListener('click', () => { const open = menu.classList.toggle('hidden') === false; btn.setAttribute('aria-expanded', String(open)); header.classList.toggle('bg-ink', open); });
+      $$('a', menu).forEach((a) => a.addEventListener('click', () => { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); }));
 
-      const filters = document.querySelectorAll('[data-filter]');
-      const items = document.querySelectorAll('.project');
+      // Video del hero (siempre visible; se pausa si el usuario pide menos movimiento)
+      const video = $('[data-hero-video]'); const vt = $('[data-video-toggle]');
+      const setPaused = (p) => { $('[data-ico-pause]', vt).hidden = p; $('[data-ico-play]', vt).hidden = !p; vt.setAttribute('aria-label', p ? 'Reproducir video' : 'Pausar video'); };
+      if (reduce) { video.pause(); setPaused(true); } else video.play().catch(() => {});
+      vt.addEventListener('click', () => { if (video.paused) { video.play(); setPaused(false); } else { video.pause(); setPaused(true); } });
+
+      // Animaciones de entrada y salida
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle('is-in', e.isIntersecting)), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      $$('.reveal').forEach((el) => io.observe(el));
+
+      // Filtro y visor de proyectos
+      const filters = $$('[data-filter]'); const items = $$('.project');
       filters.forEach((f) => f.addEventListener('click', () => {
         filters.forEach((x) => x.setAttribute('aria-pressed', String(x === f)));
-        const cat = f.dataset.filter;
-        items.forEach((it) => { it.hidden = cat !== 'all' && it.dataset.cat !== cat; });
+        items.forEach((it) => { it.hidden = f.dataset.filter !== 'all' && it.dataset.cat !== f.dataset.filter; });
       }));
-
-      const lb = document.querySelector('[data-lightbox]');
-      const lbImg = lb.querySelector('[data-lightbox-img]');
-      const lbTitle = lb.querySelector('[data-lightbox-title]');
-      items.forEach((it) => it.addEventListener('click', () => {
-        lbImg.src = it.dataset.src; lbImg.alt = it.dataset.title; lbTitle.textContent = it.dataset.title; lb.showModal();
-      }));
-      lb.querySelector('[data-lightbox-close]').addEventListener('click', () => lb.close());
+      const lb = $('[data-lightbox]'); const lbImg = $('[data-lightbox-img]', lb); const lbTitle = $('[data-lightbox-title]', lb);
+      items.forEach((it) => it.addEventListener('click', () => { lbImg.src = it.dataset.src; lbImg.alt = it.dataset.title; lbTitle.textContent = it.dataset.title; lb.showModal(); }));
+      $('[data-lightbox-close]', lb).addEventListener('click', () => lb.close());
       lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
 
-      const form = document.querySelector('[data-form]');
+      // Formulario con validaciones
+      const form = $('[data-form]');
+      const rules = {
+        nombre: (v) => v.trim().split(/\s+/).filter((w) => w.length > 1).length >= 2,
+        celular: (v) => /^9\d{8}$/.test(v.replace(/\D/g, '')),
+        correo: (v) => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+        mensaje: (v) => v.trim().length >= 15,
+      };
+      const cel = form.celular;
+      cel.addEventListener('input', () => { const d = cel.value.replace(/\D/g, '').slice(0, 9); cel.value = [d.slice(0, 3), d.slice(3, 6), d.slice(6)].filter(Boolean).join(' '); });
+      const check = (input) => {
+        const ok = rules[input.dataset.rule](input.value);
+        const f = input.closest('.field');
+        f.classList.toggle('invalid', !ok); f.classList.toggle('valid', ok && input.value.trim() !== '');
+        return ok;
+      };
+      const ruled = $$('[data-rule]', form);
+      const group = (name) => ({ g: $(`[data-group=${name}]`, form), ok: name === 'acepto' ? form.acepto.checked : !!form.querySelector(`[name=${name}]:checked`) });
+      const bar = $('[data-progress-bar]', form); const pct = $('[data-progress]', form);
+      const progress = () => {
+        const n = [group('servicio').ok, rules.nombre(form.nombre.value), rules.celular(form.celular.value), rules.mensaje(form.mensaje.value)].filter(Boolean).length;
+        bar.style.width = `${n * 25}%`; pct.textContent = `${n}/4`;
+      };
+      ruled.forEach((i) => {
+        i.addEventListener('blur', () => { if (i.value.trim() || i.dataset.touched) { i.dataset.touched = '1'; check(i); } });
+        i.addEventListener('input', () => { if (i.dataset.touched) check(i); progress(); });
+      });
+      form.addEventListener('change', (e) => { if (['servicio', 'acepto'].includes(e.target.name)) { const r = group(e.target.name); if (r.ok) r.g.classList.remove('invalid'); } progress(); });
+      $$('[data-servicio]').forEach((a) => a.addEventListener('click', () => {
+        const r = form.querySelector(`[name=servicio][value="${a.dataset.servicio}"]`);
+        if (r) { r.checked = true; group('servicio').g.classList.remove('invalid'); progress(); }
+      }));
+
       form.addEventListener('submit', (e) => {
         e.preventDefault();
+        let ok = ruled.map((i) => { i.dataset.touched = '1'; return check(i); }).every(Boolean);
+        ['servicio', 'acepto'].forEach((n) => { const r = group(n); r.g.classList.toggle('invalid', !r.ok); ok = ok && r.ok; });
+        if (!ok) {
+          form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake');
+          $('.invalid', form)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+          return;
+        }
         const d = Object.fromEntries(new FormData(form));
-        const err = form.querySelector('[data-form-error]');
-        if (!d.nombre.trim() || !d.mensaje.trim()) { err.classList.remove('hidden'); return; }
-        err.classList.add('hidden');
-        const txt = `Hola GProyectArq, soy ${d.nombre}${d.celular ? ` (${d.celular})` : ''}.\nServicio: ${d.servicio}\n${d.mensaje}`;
-        window.open(`https://wa.me/${wa}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+        const t = (v) => (v || '').trim();
+        const lines = [
+          'Hola GProyectArq, quiero cotizar un proyecto.', '',
+          `Nombre: ${t(d.nombre)}`, `Celular: ${d.celular}`,
+          t(d.correo) && `Correo: ${t(d.correo)}`, t(d.empresa) && `Empresa: ${t(d.empresa)}`,
+          `Servicio: ${d.servicio}`, d.tipo && `Tipo de proyecto: ${d.tipo}`,
+          d.area && `Área: ${d.area}`, d.plazo && `Plazo: ${d.plazo}`, t(d.distrito) && `Ubicación: ${t(d.distrito)}`,
+          `Contacto preferido: ${d.via}`, '', t(d.mensaje),
+        ].filter((l) => typeof l === 'string').join('\n');
+        const href = d.via === 'Correo'
+          ? `mailto:${correo}?subject=${encodeURIComponent('Cotización: ' + d.servicio)}&body=${encodeURIComponent(lines)}`
+          : `https://wa.me/${wa}?text=${encodeURIComponent(lines)}`;
+        $('[data-form-ok-link]', form).href = href;
+        $('[data-form-ok-text]', form).textContent = d.via === 'Correo'
+          ? 'Abrimos tu correo con la solicitud lista para enviar. Si no se abrió, usa el botón.'
+          : 'Abrimos WhatsApp con tu solicitud lista para enviar. Si no se abrió, usa el botón.';
+        $('[data-form-body]', form).classList.add('hidden'); $('[data-form-ok]', form).classList.remove('hidden');
+        window.open(href, '_blank', 'noopener');
+      });
+      $('[data-form-reset]', form).addEventListener('click', () => {
+        form.reset(); $$('.field', form).forEach((f) => f.classList.remove('valid', 'invalid')); ruled.forEach((i) => delete i.dataset.touched);
+        $$('.group-err', form).forEach((g) => g.classList.remove('invalid'));
+        $('[data-form-ok]', form).classList.add('hidden'); $('[data-form-body]', form).classList.remove('hidden'); progress();
       });
     }
   </script>
