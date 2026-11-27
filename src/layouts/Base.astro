@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+interface Props { title?: string; description?: string }
+const {
+  title = 'GProyectArq | Diseño de interiores, identidad corporativa y muebles a medida en Lima',
+  description = 'Diseñamos, fabricamos e instalamos mobiliario comercial, corporativo y residencial. Fábrica propia en Chorrillos, Lima. Más de 10 años de experiencia.',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/assets/images/LOGO%20ICO.ico" />
+    <meta name="theme-color" content="#191a1c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/assets/images/Proyectos/proyecto%207.JPG', Astro.site)} />
+    <meta property="og:locale" content="es_PE" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'LocalBusiness',
+      name: 'GProyectArq SAC',
+      url: 'https://gproyectarq.com',
+      telephone: '+51 924 974 888',
+      email: 'gproyectarq@gmail.com',
+      address: { '@type': 'PostalAddress', addressLocality: 'Chorrillos', addressRegion: 'Lima', addressCountry: 'PE' },
+      openingHours: ['Mo-Fr 09:00-17:00', 'Sa 09:00-13:00'],
+    })} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

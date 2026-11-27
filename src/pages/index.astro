@@ -1,0 +1,346 @@
+---
+import Base from '../layouts/Base.astro';
+import {
+  contacto, waLink, redes, logo, heroVideo, servicios, proyectos, categorias,
+  clientes, pilares, proceso, fabricaImg,
+} from '../data/site';
+
+const nav = [
+  ['Nosotros', '#nosotros'],
+  ['Servicios', '#servicios'],
+  ['Proyectos', '#proyectos'],
+  ['Fábrica', '#fabrica'],
+  ['Contacto', '#contacto'],
+];
+const year = new Date().getFullYear();
+---
+<Base>
+  <!-- CABECERA -->
+  <header id="top" class="fixed inset-x-0 top-0 z-50 transition-colors duration-300" data-header>
+    <div class="container-x flex h-20 items-center justify-between gap-6">
+      <a href="#top" class="shrink-0" aria-label="GProyectArq, inicio">
+        <img src={logo} alt="GProyectArq" width="120" height="73" class="h-11 w-auto" />
+      </a>
+      <nav class="hidden items-center gap-8 lg:flex" aria-label="Principal">
+        {nav.map(([t, h]) => <a href={h} class="text-sm font-semibold text-white/85 transition hover:text-white">{t}</a>)}
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href={waLink()} target="_blank" rel="noopener" class="btn-primary hidden sm:inline-flex">Cotizar proyecto</a>
+        <button class="grid size-12 place-items-center rounded-full text-white lg:hidden" aria-label="Abrir menú" aria-expanded="false" data-menu-btn>
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
+        </button>
+      </div>
+    </div>
+    <div class="hidden border-t border-white/10 bg-ink lg:hidden" data-menu>
+      <nav class="container-x flex flex-col py-4" aria-label="Móvil">
+        {nav.map(([t, h]) => <a href={h} class="py-3 text-lg font-semibold text-white">{t}</a>)}
+        <a href={waLink()} target="_blank" rel="noopener" class="btn-primary mt-3">Cotizar por WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-ink text-white">
+      <img src={proyectos[1].imagen} alt="" class="absolute inset-0 -z-20 size-full object-cover" fetchpriority="high" />
+      <video class="absolute inset-0 -z-20 hidden size-full object-cover" muted loop playsinline preload="none" data-src={heroVideo} data-hero-video></video>
+      <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/70 to-ink/30"></div>
+      <div class="container-x pb-14 pt-32 sm:pb-20">
+        <p class="mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium backdrop-blur">
+          <span class="size-2 rounded-full bg-brand"></span> Fábrica propia en Chorrillos, Lima
+        </p>
+        <h1 class="max-w-4xl text-4xl font-extrabold leading-[1.03] tracking-tight sm:text-6xl lg:text-7xl">
+          Diseñamos espacios, creamos experiencias
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg text-white/80 sm:text-xl">
+          Transformamos oficinas, tiendas y clínicas con diseño de interiores, identidad corporativa y muebles a medida. Del plano a la instalación, con un solo equipo.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href={waLink()} target="_blank" rel="noopener" class="btn-primary">Cotizar por WhatsApp</a>
+          <a href="#proyectos" class="btn-ghost">Ver proyectos</a>
+        </div>
+        <dl class="mt-14 grid max-w-3xl grid-cols-2 gap-6 border-t border-white/15 pt-8 sm:grid-cols-4">
+          <div><dt class="text-sm text-white/60">Experiencia</dt><dd class="text-3xl font-bold">+10 años</dd></div>
+          <div><dt class="text-sm text-white/60">Marcas atendidas</dt><dd class="text-3xl font-bold">+20</dd></div>
+          <div><dt class="text-sm text-white/60">Producción</dt><dd class="text-3xl font-bold">Propia</dd></div>
+          <div><dt class="text-sm text-white/60">Servicio</dt><dd class="text-3xl font-bold">Integral</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- CLIENTES -->
+    <section class="border-b border-ink/5 bg-white py-10" aria-label="Clientes">
+      <div class="container-x">
+        <p class="mb-6 text-center text-sm font-semibold text-steel">Marcas que confían en nosotros</p>
+      </div>
+      <div class="marquee overflow-hidden">
+        <div class="marquee-track flex w-max items-center gap-14">
+          {[...clientes, ...clientes].map((c, i) => (
+            <img src={c} alt={i < clientes.length ? `Cliente ${i + 1}` : ''} aria-hidden={i >= clientes.length ? 'true' : undefined} loading="lazy" class="h-14 w-auto max-w-[140px] object-contain opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0" />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section id="nosotros" class="bg-white py-20 sm:py-28">
+      <div class="container-x grid items-center gap-14 lg:grid-cols-2">
+        <div class="reveal">
+          <p class="eyebrow">Quiénes somos</p>
+          <h2 class="h2 mt-3">Un equipo que diseña, fabrica e instala</h2>
+          <p class="mt-6 text-lg text-steel">
+            GProyectArq SAC es una empresa especializada en el diseño, producción, ensamblaje e instalación de mobiliario comercial, corporativo y residencial. Somos una empresa familiar fundada por padre e hijo, con más de 10 años de trabajo.
+          </p>
+          <p class="mt-4 text-lg text-steel">
+            Nuestro equipo de arquitectos, diseñadores, constructores y carpinteros cuida cada acabado, y nuestra fábrica propia nos permite ofrecer precios muy competitivos.
+          </p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          {pilares.map((p, i) => (
+            <div class="reveal rounded-3xl bg-mist p-7" style={`transition-delay:${i * 80}ms`}>
+              <div class="mb-5 grid size-12 place-items-center rounded-2xl bg-brand text-white">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 9 16.5 18 6.5" /></svg>
+              </div>
+              <h3 class="text-lg font-bold">{p.titulo}</h3>
+              <p class="mt-2 text-steel">{p.texto}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="bg-ink py-20 text-white sm:py-28">
+      <div class="container-x">
+        <div class="reveal flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p class="eyebrow">Servicios</p>
+            <h2 class="h2 mt-3 max-w-2xl">Soluciones completas para tu espacio</h2>
+          </div>
+          <a href={contacto.brochure} target="_blank" class="btn-ghost">Descargar brochure</a>
+        </div>
+        <div class="mt-14 grid gap-6 md:grid-cols-3">
+          {servicios.map((s, i) => (
+            <article class="reveal group overflow-hidden rounded-3xl bg-graphite" style={`transition-delay:${i * 100}ms`}>
+              <div class="aspect-[4/3] overflow-hidden">
+                <img src={s.imagen} alt={s.titulo} loading="lazy" class="size-full object-cover transition duration-700 group-hover:scale-105" />
+              </div>
+              <div class="p-7">
+                <h3 class="text-xl font-bold">{s.titulo}</h3>
+                <p class="mt-3 text-white/70">{s.resumen}</p>
+                <ul class="mt-5 space-y-2">
+                  {s.puntos.map((p) => (
+                    <li class="flex items-center gap-3 text-sm text-white/85"><span class="size-1.5 rounded-full bg-brand"></span>{p}</li>
+                  ))}
+                </ul>
+                <a href={waLink(`Hola GProyectArq, quiero cotizar: ${s.titulo}.`)} target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 font-semibold text-brand-light hover:text-white">
+                  Cotizar servicio <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESO -->
+    <section class="bg-brand py-20 text-white sm:py-24">
+      <div class="container-x">
+        <h2 class="h2 reveal max-w-2xl">Del diseño a la instalación, sin intermediarios</h2>
+        <ol class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {proceso.map((p, i) => (
+            <li class="reveal border-t border-white/30 pt-6" style={`transition-delay:${i * 80}ms`}>
+              <span class="text-sm font-semibold text-white/70">Paso {i + 1}</span>
+              <h3 class="mt-2 text-2xl font-bold">{p.paso}</h3>
+              <p class="mt-3 text-white/85">{p.texto}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos" class="bg-white py-20 sm:py-28">
+      <div class="container-x">
+        <div class="reveal flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p class="eyebrow">Proyectos</p>
+            <h2 class="h2 mt-3">Trabajos que hablan por nosotros</h2>
+          </div>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar proyectos">
+            <button class="filter rounded-full border border-ink/15 px-5 py-2.5 text-sm font-semibold transition aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white" aria-pressed="true" data-filter="all">Todos</button>
+            {Object.entries(categorias).map(([k, v]) => (
+              <button class="filter rounded-full border border-ink/15 px-5 py-2.5 text-sm font-semibold transition hover:border-brand aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white" aria-pressed="false" data-filter={k}>{v}</button>
+            ))}
+          </div>
+        </div>
+        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-grid>
+          {proyectos.map((p, i) => (
+            <button
+              class:list={['project group relative overflow-hidden rounded-3xl bg-mist text-left', i === 0 ? 'sm:col-span-2 sm:row-span-2' : i === 5 ? 'sm:col-span-2' : '']}
+              data-cat={p.cat} data-src={p.imagen} data-title={`${p.cliente} · ${p.trabajo}`}
+            >
+              <img src={p.imagen} alt={`${p.cliente}: ${p.trabajo}`} loading="lazy" class:list={['aspect-square size-full object-cover transition duration-700 group-hover:scale-105', i === 5 && 'sm:aspect-auto']} />
+              <span class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent"></span>
+              <span class="absolute inset-x-0 bottom-0 p-5 text-white">
+                <span class="block text-xs font-semibold text-brand-light">{categorias[p.cat]}</span>
+                <span class="mt-1 block text-lg font-bold leading-tight">{p.cliente}</span>
+                <span class="block text-sm text-white/80">{p.trabajo}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- FÁBRICA -->
+    <section id="fabrica" class="relative isolate overflow-hidden bg-graphite py-24 text-white sm:py-32">
+      <img src={fabricaImg} alt="" loading="lazy" class="absolute inset-0 -z-20 size-full object-cover" />
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/85 to-ink/30"></div>
+      <div class="container-x">
+        <div class="reveal max-w-xl">
+          <p class="eyebrow">Nuestra fábrica</p>
+          <h2 class="h2 mt-3">Fabricamos nosotros mismos, por eso cuidamos cada detalle</h2>
+          <p class="mt-6 text-lg text-white/80">
+            Contamos con una fábrica moderna y equipada en Chorrillos. Somos especialistas en muebles a medida y producción en serie, con trato personalizado y la mejor calidad al mejor precio.
+          </p>
+          <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+            {['Producción en serie', 'Piezas a medida', 'Control de calidad', 'Precios de fábrica'].map((t) => (
+              <li class="flex items-center gap-3 font-semibold"><span class="grid size-6 place-items-center rounded-full bg-brand text-xs">✓</span>{t}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="bg-mist py-20 sm:py-28">
+      <div class="container-x grid gap-12 lg:grid-cols-[1fr_1.1fr]">
+        <div class="reveal">
+          <p class="eyebrow">Contacto</p>
+          <h2 class="h2 mt-3">Cuéntanos tu proyecto</h2>
+          <p class="mt-5 text-lg text-steel">Te respondemos por WhatsApp con una primera propuesta. Si prefieres, llámanos o escríbenos.</p>
+          <dl class="mt-10 grid gap-6 sm:grid-cols-2">
+            <div><dt class="text-sm font-semibold text-steel">Celular / WhatsApp</dt><dd class="mt-1 text-lg font-bold"><a href={`tel:+51${contacto.celular.replace(/\s/g, '')}`} class="hover:text-brand">{contacto.celular}</a></dd></div>
+            <div><dt class="text-sm font-semibold text-steel">Teléfono fijo</dt><dd class="mt-1 text-lg font-bold"><a href="tel:+5114383531" class="hover:text-brand">{contacto.fijo}</a></dd></div>
+            <div><dt class="text-sm font-semibold text-steel">Correo</dt><dd class="mt-1 text-lg font-bold break-all"><a href={`mailto:${contacto.correo}`} class="hover:text-brand">{contacto.correo}</a></dd></div>
+            <div><dt class="text-sm font-semibold text-steel">Dirección</dt><dd class="mt-1 text-lg font-bold"><a href={contacto.mapa} target="_blank" rel="noopener" class="hover:text-brand">{contacto.direccion}</a></dd></div>
+            <div class="sm:col-span-2"><dt class="text-sm font-semibold text-steel">Horario de atención</dt>
+              <dd class="mt-1 space-y-1">{contacto.horario.map(([d, h]) => <p class="flex justify-between gap-4 border-b border-ink/10 py-2"><span>{d}</span><span class="whitespace-nowrap font-semibold">{h}</span></p>)}</dd>
+            </div>
+          </dl>
+        </div>
+        <form class="reveal rounded-3xl bg-white p-7 shadow-xl shadow-ink/5 sm:p-10" data-form novalidate>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <label class="block"><span class="text-sm font-semibold">Nombre y apellido</span>
+              <input name="nombre" required autocomplete="name" class="mt-2 h-12 w-full rounded-xl border border-ink/15 px-4 text-base outline-none focus:border-brand focus:ring-2 focus:ring-brand/20" /></label>
+            <label class="block"><span class="text-sm font-semibold">Celular</span>
+              <input name="celular" type="tel" autocomplete="tel" class="mt-2 h-12 w-full rounded-xl border border-ink/15 px-4 text-base outline-none focus:border-brand focus:ring-2 focus:ring-brand/20" /></label>
+            <label class="block sm:col-span-2"><span class="text-sm font-semibold">Servicio</span>
+              <select name="servicio" class="mt-2 h-12 w-full rounded-xl border border-ink/15 bg-white px-4 text-base outline-none focus:border-brand focus:ring-2 focus:ring-brand/20">
+                {servicios.map((s) => <option>{s.titulo}</option>)}
+                <option>Otro</option>
+              </select></label>
+            <label class="block sm:col-span-2"><span class="text-sm font-semibold">Mensaje</span>
+              <textarea name="mensaje" rows="4" required class="mt-2 w-full rounded-xl border border-ink/15 px-4 py-3 text-base outline-none focus:border-brand focus:ring-2 focus:ring-brand/20" placeholder="Ej.: Necesitamos amoblar una oficina de 120 m² en San Isidro."></textarea></label>
+          </div>
+          <p class="mt-4 hidden text-sm font-semibold text-red-600" data-form-error>Completa tu nombre y un mensaje.</p>
+          <button class="btn-primary mt-6 w-full">Enviar por WhatsApp</button>
+          <p class="mt-4 text-center text-xs text-steel">Al enviar aceptas nuestra <a href="/politicasdeprivacidad.html" class="underline">política de privacidad</a>.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE -->
+  <footer class="bg-ink py-14 text-white/70">
+    <div class="container-x grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div>
+        <img src={logo} alt="GProyectArq" width="120" height="73" loading="lazy" class="h-12 w-auto" />
+        <p class="mt-5 max-w-sm">Diseño de interiores, identidad corporativa y muebles a medida en Lima, Perú.</p>
+      </div>
+      <div>
+        <p class="font-semibold text-white">Navegación</p>
+        <ul class="mt-4 space-y-2">{nav.map(([t, h]) => <li><a href={h} class="hover:text-white">{t}</a></li>)}</ul>
+      </div>
+      <div>
+        <p class="font-semibold text-white">Síguenos</p>
+        <ul class="mt-4 space-y-2">{redes.map((r) => <li><a href={r.url} target="_blank" rel="noopener" class="hover:text-white">{r.nombre}</a></li>)}</ul>
+      </div>
+    </div>
+    <div class="container-x mt-12 flex flex-wrap justify-between gap-4 border-t border-white/10 pt-6 text-sm">
+      <p>© {year} GProyectArq SAC. Todos los derechos reservados.</p>
+      <p class="flex gap-5"><a href="/politicasdeprivacidad.html" class="hover:text-white">Privacidad</a><a href="/terminosycondiciones.html" class="hover:text-white">Términos</a></p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp flotante -->
+  <a href={waLink()} target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" class="fixed bottom-5 right-5 z-40 grid size-14 place-items-center rounded-full bg-[#25d366] text-white shadow-lg shadow-black/20 transition hover:scale-105">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+  </a>
+
+  <!-- Visor de proyectos -->
+  <dialog class="m-auto max-h-[92vh] max-w-5xl rounded-3xl bg-ink p-0 text-white backdrop:bg-ink/80" data-lightbox>
+    <img alt="" class="max-h-[80vh] w-full object-contain" data-lightbox-img />
+    <div class="flex items-center justify-between gap-4 p-5">
+      <p class="font-semibold" data-lightbox-title></p>
+      <button class="btn-ghost min-h-10 px-4" data-lightbox-close>Cerrar</button>
+    </div>
+  </dialog>
+
+  <script define:vars={{ wa: contacto.whatsapp }}>
+    {
+      const header = document.querySelector('[data-header]');
+      const onScroll = () => header.classList.toggle('bg-ink/95', scrollY > 40);
+      addEventListener('scroll', onScroll, { passive: true }); onScroll();
+      header.classList.add('backdrop-blur');
+
+      const btn = document.querySelector('[data-menu-btn]');
+      const menu = document.querySelector('[data-menu]');
+      btn.addEventListener('click', () => {
+        const open = menu.classList.toggle('hidden') === false;
+        btn.setAttribute('aria-expanded', String(open));
+        header.classList.toggle('bg-ink', open);
+      });
+      menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); }));
+
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const video = document.querySelector('[data-hero-video]');
+      if (video && !reduce && matchMedia('(min-width: 900px)').matches) {
+        video.src = video.dataset.src;
+        video.addEventListener('canplay', () => { video.classList.remove('hidden'); video.play().catch(() => {}); }, { once: true });
+      }
+
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+      const filters = document.querySelectorAll('[data-filter]');
+      const items = document.querySelectorAll('.project');
+      filters.forEach((f) => f.addEventListener('click', () => {
+        filters.forEach((x) => x.setAttribute('aria-pressed', String(x === f)));
+        const cat = f.dataset.filter;
+        items.forEach((it) => { it.hidden = cat !== 'all' && it.dataset.cat !== cat; });
+      }));
+
+      const lb = document.querySelector('[data-lightbox]');
+      const lbImg = lb.querySelector('[data-lightbox-img]');
+      const lbTitle = lb.querySelector('[data-lightbox-title]');
+      items.forEach((it) => it.addEventListener('click', () => {
+        lbImg.src = it.dataset.src; lbImg.alt = it.dataset.title; lbTitle.textContent = it.dataset.title; lb.showModal();
+      }));
+      lb.querySelector('[data-lightbox-close]').addEventListener('click', () => lb.close());
+      lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+
+      const form = document.querySelector('[data-form]');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const d = Object.fromEntries(new FormData(form));
+        const err = form.querySelector('[data-form-error]');
+        if (!d.nombre.trim() || !d.mensaje.trim()) { err.classList.remove('hidden'); return; }
+        err.classList.add('hidden');
+        const txt = `Hola GProyectArq, soy ${d.nombre}${d.celular ? ` (${d.celular})` : ''}.\nServicio: ${d.servicio}\n${d.mensaje}`;
+        window.open(`https://wa.me/${wa}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+      });
+    }
+  </script>
+</Base>

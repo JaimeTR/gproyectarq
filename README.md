@@ -1,0 +1,46 @@
+# GProyectArq · Sitio web
+
+Nueva web de **GProyectArq SAC** (diseño de interiores, identidad corporativa y muebles a medida, Lima).
+Mantiene la identidad actual: azul `#0072DD`, grafito `#191A1C`, blanco y tipografía **Montserrat**, con el logo e imágenes originales.
+
+## Stack
+
+- [Astro 7](https://astro.build) (salida estática, cero JS de framework en el navegador)
+- [Tailwind CSS 4](https://tailwindcss.com)
+- Node.js ≥ 20 solo para compilar
+
+## Desarrollo
+
+```bash
+npm install
+npm run assets      # descarga logo, proyectos y clientes desde gproyectarq.com a public/assets
+npm run assets -- --video   # (opcional) incluye el video del hero (32 MB)
+npm run dev         # http://localhost:4321
+```
+
+El contenido (servicios, proyectos, contacto, redes) se edita en `src/data/site.ts`.
+
+## Publicar en Hostinger
+
+**Opción A: estático (cualquier plan, recomendado)**
+1. `npm run build`
+2. Sube el contenido de `dist/` a `public_html` (Administrador de archivos o FTP).
+   Las rutas `/assets/...` son las mismas de la web actual, así que las imágenes ya existentes en el servidor siguen funcionando.
+
+**Opción B: app Node.js (planes Business / Cloud)**
+1. En hPanel > Websites > Node.js, conecta este repositorio de GitHub.
+2. Build command: `npm run build` · Start command: `npm start` (sirve `dist/` con `scripts/serve.mjs`).
+3. Útil si más adelante se agrega un backend (formulario con envío de correo, CMS, etc.).
+
+## Estructura
+
+```
+src/
+  data/site.ts        # textos, proyectos, contacto
+  layouts/Base.astro  # <head>, SEO, Open Graph, datos estructurados
+  pages/index.astro   # landing
+  styles/global.css   # tema de marca (Tailwind)
+scripts/
+  fetch-assets.mjs    # baja los assets de la web actual
+  serve.mjs           # servidor Node para Hostinger (opción B)
+```
