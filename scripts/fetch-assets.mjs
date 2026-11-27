@@ -14,7 +14,7 @@ const files = [
   ...Array.from({ length: 22 }, (_, i) => `assets/images/clientes/cliente ${i + 1}.png`),
   'brochuregproyectarq.pdf',
 ];
-if (process.argv.includes('--video')) files.push('assets/videos/video.mp4');
+files.push('assets/videos/video.mp4'); // video del hero (32 MB)
 
 let ok = 0;
 for (const f of files) {

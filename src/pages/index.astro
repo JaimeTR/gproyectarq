@@ -55,8 +55,7 @@ const year = new Date().getFullYear();
       <video class="absolute inset-0 -z-20 size-full object-cover" autoplay muted loop playsinline preload="metadata" poster={proyectos[1].imagen} data-hero-video>
         <source src={heroVideo} type="video/mp4" />
       </video>
-      <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/60 to-ink/25"></div>
-      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-brand-deep/60 via-transparent to-transparent"></div>
+      <div class="absolute inset-0 -z-10 bg-ink/55"></div>
       <div class="container-x pb-14 pt-32 sm:pb-20">
         <div class="hero-in">
           <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur">
@@ -101,7 +100,6 @@ const year = new Date().getFullYear();
 
     <!-- NOSOTROS -->
     <section id="nosotros" class="bg-blueprint relative overflow-hidden bg-white py-20 sm:py-28">
-      <div class="blob -right-40 -top-40 size-[28rem] bg-brand/15"></div>
       <div class="container-x relative grid items-center gap-14 lg:grid-cols-2">
         <div class="reveal" data-anim="left">
           <p class="eyebrow"><span class="h-0.5 w-8 bg-brand"></span>Quiénes somos</p>
@@ -129,8 +127,8 @@ const year = new Date().getFullYear();
     </section>
 
     <!-- SERVICIOS -->
-    <section id="servicios" class="bg-dots-light relative overflow-hidden bg-ink py-20 text-white sm:py-28">
-      <div class="blob -left-40 top-20 size-[30rem] bg-brand/25"></div>
+    <section id="servicios" class="relative overflow-hidden bg-ink py-20 text-white sm:py-28">
+      <div class="grid-white absolute inset-0"></div>
       <div class="container-x relative">
         <div class="reveal flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -166,7 +164,7 @@ const year = new Date().getFullYear();
     </section>
 
     <!-- PROCESO -->
-    <section class="relative overflow-hidden bg-gradient-to-br from-brand to-brand-deep py-20 text-white sm:py-24">
+    <section class="relative overflow-hidden bg-brand py-20 text-white sm:py-24">
       <div class="grid-white absolute inset-0"></div>
       <div class="container-x relative">
         <h2 class="h2 reveal max-w-2xl">Del diseño a la instalación, sin intermediarios</h2>
@@ -187,7 +185,7 @@ const year = new Date().getFullYear();
 
     <!-- PROYECTOS -->
     <section id="proyectos" class="relative overflow-hidden bg-white py-20 sm:py-28">
-      <div class="bg-dots fade-mask-b absolute inset-x-0 top-0 h-80"></div>
+      <div class="bg-blueprint absolute inset-0"></div>
       <div class="container-x relative">
         <div class="reveal flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -208,7 +206,7 @@ const year = new Date().getFullYear();
               data-anim="zoom" data-cat={p.cat} data-src={p.imagen} data-title={`${p.cliente} · ${p.trabajo}`}
             >
               <img src={p.imagen} alt={`${p.cliente}: ${p.trabajo}`} loading="lazy" class:list={['aspect-square size-full object-cover transition duration-700 group-hover:scale-110', i === 5 && 'sm:aspect-auto']} />
-              <span class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent transition duration-500 group-hover:from-brand-deep/95 group-hover:via-brand/30"></span>
+              <span class="absolute inset-0 bg-ink/40 transition duration-500 group-hover:bg-brand/60"></span>
               <span class="absolute right-4 top-4 grid size-11 scale-75 place-items-center rounded-full bg-white text-brand opacity-0 transition duration-500 group-hover:scale-100 group-hover:opacity-100"><Icon name="arrow" size={18} class="-rotate-45" /></span>
               <span class="absolute inset-x-0 bottom-0 p-5 text-white transition duration-500 group-hover:-translate-y-1">
                 <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-light">{categorias[p.cat]}</span>
@@ -224,7 +222,7 @@ const year = new Date().getFullYear();
     <!-- FÁBRICA -->
     <section id="fabrica" class="relative isolate overflow-hidden bg-graphite py-24 text-white sm:py-32">
       <img src={fabricaImg} alt="" loading="lazy" class="absolute inset-0 -z-20 size-full object-cover" />
-      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/85 to-brand-deep/40"></div>
+      <div class="absolute inset-0 -z-10 bg-ink/80"></div>
       <div class="container-x">
         <div class="reveal max-w-xl" data-anim="left">
           <p class="eyebrow"><span class="h-0.5 w-8 bg-brand"></span>Nuestra fábrica</p>
@@ -243,13 +241,11 @@ const year = new Date().getFullYear();
 
     <!-- CONTACTO -->
     <section id="contacto" class="bg-blueprint relative overflow-hidden bg-mist py-20 sm:py-28">
-      <div class="blob -left-32 top-10 size-96 bg-brand/15"></div>
-      <div class="blob -bottom-40 right-0 size-[28rem] bg-brand/10"></div>
       <div class="container-x relative grid gap-12 lg:grid-cols-[.85fr_1.15fr]">
         <div class="reveal" data-anim="left">
           <p class="eyebrow"><span class="h-0.5 w-8 bg-brand"></span>Contacto</p>
           <h2 class="h2 mt-4">Cuéntanos tu proyecto</h2>
-          <p class="mt-5 text-lg text-steel">Completa el formulario y un asesor te contactará por el medio que prefieras con una primera propuesta.</p>
+          <p class="mt-5 text-lg text-steel">Déjanos tus datos y te escribimos por WhatsApp con una primera propuesta.</p>
           <ul class="mt-10 space-y-3">
             {[
               ['phone', 'Celular / WhatsApp', contacto.celular, `tel:+51${contacto.celular.replace(/\s/g, '')}`],
@@ -282,9 +278,8 @@ const year = new Date().getFullYear();
                 <p class="text-xs font-bold uppercase tracking-[.2em] text-brand">Solicitud de cotización</p>
                 <p class="mt-1 text-2xl font-extrabold uppercase tracking-tight">Hablemos de tu espacio</p>
               </div>
-              <span class="hidden rounded-full bg-brand-light px-3 py-1 text-xs font-bold text-brand sm:block" data-progress>0/4</span>
+              
             </div>
-            <div class="mt-3 h-1 overflow-hidden rounded-full bg-ink/5"><div class="h-full w-0 rounded-full bg-brand transition-all duration-500" data-progress-bar></div></div>
 
             <fieldset class="mt-7">
               <legend class="text-sm font-bold">¿Qué servicio necesitas? <span class="text-brand">*</span></legend>
@@ -295,13 +290,6 @@ const year = new Date().getFullYear();
                   ))}
                 </div>
                 <p class="err">Elige un servicio.</p>
-              </div>
-            </fieldset>
-
-            <fieldset class="mt-6">
-              <legend class="text-sm font-bold">Tipo de proyecto</legend>
-              <div class="mt-3 flex flex-wrap gap-2">
-                {tiposProyecto.map((t) => <label class="chip relative"><input type="radio" name="tipo" value={t} /><span>{t}</span></label>)}
               </div>
             </fieldset>
 
@@ -316,50 +304,17 @@ const year = new Date().getFullYear();
                 <div class="field"><Icon name="phone" size={18} /><input id="f-cel" name="celular" type="tel" inputmode="numeric" maxlength="11" class="input" autocomplete="tel-national" placeholder="9XX XXX XXX" data-rule="celular" /></div>
                 <p class="err">Ingresa un celular de 9 dígitos que empiece con 9.</p>
               </div>
-              <div>
+              <div class="sm:col-span-2">
                 <label for="f-mail" class="mb-1.5 block text-sm font-bold">Correo</label>
                 <div class="field"><Icon name="mail" size={18} /><input id="f-mail" name="correo" type="email" class="input" autocomplete="email" placeholder="tu@empresa.com" data-rule="correo" /></div>
                 <p class="err">Revisa el formato del correo.</p>
               </div>
-              <div>
-                <label for="f-emp" class="mb-1.5 block text-sm font-bold">Empresa</label>
-                <div class="field"><Icon name="building" size={18} /><input id="f-emp" name="empresa" class="input" autocomplete="organization" placeholder="Opcional" /></div>
-              </div>
-              <div>
-                <label for="f-area" class="mb-1.5 block text-sm font-bold">Área aproximada</label>
-                <div class="field"><Icon name="ruler" size={18} />
-                  <select id="f-area" name="area" class="input appearance-none">
-                    <option value="">Selecciona</option><option>Menos de 50 m²</option><option>50 a 150 m²</option><option>150 a 500 m²</option><option>Más de 500 m²</option><option>No lo sé aún</option>
-                  </select>
-                </div>
-              </div>
-              <div>
-                <label for="f-plazo" class="mb-1.5 block text-sm font-bold">¿Para cuándo?</label>
-                <div class="field"><Icon name="clock" size={18} />
-                  <select id="f-plazo" name="plazo" class="input appearance-none">
-                    <option value="">Selecciona</option><option>Lo antes posible</option><option>En 1 a 3 meses</option><option>En más de 3 meses</option><option>Solo estoy cotizando</option>
-                  </select>
-                </div>
-              </div>
-              <div class="sm:col-span-2">
-                <label for="f-dist" class="mb-1.5 block text-sm font-bold">Distrito o ciudad del proyecto</label>
-                <div class="field"><Icon name="pin" size={18} /><input id="f-dist" name="distrito" class="input" placeholder="Ej.: San Isidro, Lima" /></div>
-              </div>
               <div class="sm:col-span-2">
                 <label for="f-msg" class="mb-1.5 block text-sm font-bold">Cuéntanos más <span class="text-brand">*</span></label>
-                <div class="field area"><Icon name="message" size={18} /><textarea id="f-msg" name="mensaje" rows="4" maxlength="800" class="input" placeholder="Ej.: Necesitamos amoblar una oficina con 20 puestos y una sala de reuniones." data-rule="mensaje"></textarea></div>
+                <div class="field area"><Icon name="message" size={18} /><textarea id="f-msg" name="mensaje" rows="3" maxlength="800" class="input" placeholder="Ej.: Necesitamos amoblar una oficina con 20 puestos y una sala de reuniones." data-rule="mensaje"></textarea></div>
                 <p class="err">Cuéntanos un poco más (mínimo 15 caracteres).</p>
               </div>
             </div>
-
-            <fieldset class="mt-6">
-              <legend class="text-sm font-bold">¿Cómo prefieres que te contactemos?</legend>
-              <div class="mt-3 grid grid-cols-3 gap-2">
-                {[['WhatsApp', 'message'], ['Llamada', 'phone'], ['Correo', 'mail']].map(([v, ic], i) => (
-                  <label class="chip relative"><input type="radio" name="via" value={v} checked={i === 0} /><span class="justify-center"><Icon name={ic as 'mail'} size={16} />{v}</span></label>
-                ))}
-              </div>
-            </fieldset>
 
             <div class="group-err mt-6" data-group="acepto">
               <label class="flex cursor-pointer items-start gap-3 text-sm text-steel">
@@ -390,7 +345,7 @@ const year = new Date().getFullYear();
   <!-- PIE DE PÁGINA -->
   <footer class="relative overflow-hidden bg-ink text-white/70">
     <div class="container-x relative z-10 pt-16">
-      <div class="reveal relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand to-brand-deep p-8 text-white sm:p-12">
+      <div class="reveal relative overflow-hidden rounded-[2rem] bg-brand p-8 text-white sm:p-12">
         <div class="grid-white absolute inset-0"></div>
         <div class="relative flex flex-wrap items-center justify-between gap-6">
           <div>
@@ -404,7 +359,7 @@ const year = new Date().getFullYear();
         </div>
       </div>
     </div>
-    <div class="bg-dots-light">
+    <div class="grid-white-soft">
       <div class="container-x grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
         <div>
           <img src={logo} alt="GProyectArq" width="120" height="73" loading="lazy" class="h-12 w-auto" />
@@ -515,11 +470,7 @@ const year = new Date().getFullYear();
       };
       const ruled = $$('[data-rule]', form);
       const group = (name) => ({ g: $(`[data-group=${name}]`, form), ok: name === 'acepto' ? form.acepto.checked : !!form.querySelector(`[name=${name}]:checked`) });
-      const bar = $('[data-progress-bar]', form); const pct = $('[data-progress]', form);
-      const progress = () => {
-        const n = [group('servicio').ok, rules.nombre(form.nombre.value), rules.celular(form.celular.value), rules.mensaje(form.mensaje.value)].filter(Boolean).length;
-        bar.style.width = `${n * 25}%`; pct.textContent = `${n}/4`;
-      };
+      const progress = () => {};
       ruled.forEach((i) => {
         i.addEventListener('blur', () => { if (i.value.trim() || i.dataset.touched) { i.dataset.touched = '1'; check(i); } });
         i.addEventListener('input', () => { if (i.dataset.touched) check(i); progress(); });
@@ -544,16 +495,14 @@ const year = new Date().getFullYear();
         const lines = [
           'Hola GProyectArq, quiero cotizar un proyecto.', '',
           `Nombre: ${t(d.nombre)}`, `Celular: ${d.celular}`,
-          t(d.correo) && `Correo: ${t(d.correo)}`, t(d.empresa) && `Empresa: ${t(d.empresa)}`,
-          `Servicio: ${d.servicio}`, d.tipo && `Tipo de proyecto: ${d.tipo}`,
-          d.area && `Área: ${d.area}`, d.plazo && `Plazo: ${d.plazo}`, t(d.distrito) && `Ubicación: ${t(d.distrito)}`,
-          `Contacto preferido: ${d.via}`, '', t(d.mensaje),
+          t(d.correo) && `Correo: ${t(d.correo)}`,
+          `Servicio: ${d.servicio}`, '', t(d.mensaje),
         ].filter((l) => typeof l === 'string').join('\n');
-        const href = d.via === 'Correo'
+        const href = false
           ? `mailto:${correo}?subject=${encodeURIComponent('Cotización: ' + d.servicio)}&body=${encodeURIComponent(lines)}`
           : `https://wa.me/${wa}?text=${encodeURIComponent(lines)}`;
         $('[data-form-ok-link]', form).href = href;
-        $('[data-form-ok-text]', form).textContent = d.via === 'Correo'
+        $('[data-form-ok-text]', form).textContent = false
           ? 'Abrimos tu correo con la solicitud lista para enviar. Si no se abrió, usa el botón.'
           : 'Abrimos WhatsApp con tu solicitud lista para enviar. Si no se abrió, usa el botón.';
         $('[data-form-body]', form).classList.add('hidden'); $('[data-form-ok]', form).classList.remove('hidden');
