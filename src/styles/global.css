@@ -97,3 +97,8 @@ textarea.input { @apply h-auto py-3.5; }
   background-image: linear-gradient(rgb(255 255 255 / .04) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .04) 1px, transparent 1px);
   background-size: 40px 40px;
 }
+
+/* Imagen de cabecera en páginas interiores: zoom lento */
+.hero-zoom { animation: hero-zoom 14s ease-out forwards; }
+@keyframes hero-zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .hero-zoom { animation: none; } }

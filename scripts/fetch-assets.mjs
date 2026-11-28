@@ -12,6 +12,9 @@ const files = [
   'assets/images/nosotros - gproyectarq.jpeg',
   ...[1, 2, 3, 4, 5, 7, 8, 9].map((n) => `assets/images/Proyectos/proyecto ${n}.${[4, 5, 8].includes(n) ? 'jpeg' : n === 7 ? 'JPG' : 'jpg'}`),
   ...Array.from({ length: 22 }, (_, i) => `assets/images/clientes/cliente ${i + 1}.png`),
+  ...['officinas.jpg', 'Crisol - Salaverry.jpg', 'Consultorio Medico.jpg', 'crisol.jpeg', 'ferialibros.jpeg', 'jne.jpg', 'sanna ingreso.JPG', 'zonadescanso.jpeg', 'sanna counter de informes.jpg'].map((f) => `assets/images/galeriaproyectos/${f}`),
+  ...['gerente 1.jpg', 'gerente.jpg', 'admin.jpg', 'arquitecta.jpg'].map((f) => `assets/images/${f}`),
+  ...['Diseno interiores.jpg', 'identidad-corporativa.jpg', 'fabricacion-muebles-a-medida.jpeg'].map((f) => `assets/images/${f}`),
   'brochuregproyectarq.pdf',
 ];
 files.push('assets/videos/video.mp4'); // video del hero (32 MB)

@@ -13,12 +13,26 @@ Mantiene la identidad actual: azul `#0072DD`, grafito `#191A1C`, blanco y tipogr
 
 ```bash
 npm install
-npm run assets      # descarga logo, proyectos y clientes desde gproyectarq.com a public/assets
-npm run assets -- --video   # (opcional) incluye el video del hero (32 MB)
+npm run assets      # descarga logo, imágenes, video y brochure desde gproyectarq.com a public/assets
 npm run dev         # http://localhost:4321
 ```
 
-El contenido (servicios, proyectos, contacto, redes) se edita en `src/data/site.ts`.
+El contenido (servicios, proyectos, equipo, contacto, redes) se edita en `src/data/site.ts`.
+Cada proyecto agregado ahí genera su página en `/proyectos/<slug>`.
+
+## Páginas
+
+| Ruta | Contenido |
+|---|---|
+| `/` | Inicio con video, servicios, proceso, proyectos destacados y formulario |
+| `/nosotros` | Historia, trayectoria, equipo, valores y clientes |
+| `/servicios` y `/servicios/<id>` | Servicios y detalle de cada uno (interiores, identidad, muebles) |
+| `/proyectos` y `/proyectos/<slug>` | Portafolio con filtros y página de detalle por proyecto |
+| `/fabrica` | Fábrica propia y proceso de producción |
+| `/contacto` | Formulario, datos y mapa |
+| `/privacidad`, `/terminos`, `/404` | Páginas legales y de error |
+
+`public/.htaccess` redirige las URLs antiguas (`nosotros.html`, `proyectos.html`, etc.) a las nuevas.
 
 ## Publicar en Hostinger
 

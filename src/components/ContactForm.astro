@@ -1,0 +1,134 @@
+---
+// Formulario corto de cotización: valida y abre WhatsApp con el mensaje listo.
+import Icon from './Icon.astro';
+import { contacto, servicios } from '../data/site';
+interface Props { servicio?: string; class?: string }
+const { servicio, class: cls = '' } = Astro.props;
+---
+<form class:list={['reveal relative rounded-[2rem] border border-white bg-white/90 p-6 shadow-2xl shadow-brand/10 backdrop-blur sm:p-10', cls]} data-anim="right" data-form data-wa={contacto.whatsapp} novalidate>
+  <div data-form-body>
+    <p class="text-xs font-bold uppercase tracking-[.2em] text-brand">Solicitud de cotización</p>
+    <p class="mt-1 text-2xl font-extrabold uppercase tracking-tight">Hablemos de tu espacio</p>
+
+    <fieldset class="mt-7">
+      <legend class="text-sm font-bold">¿Qué servicio necesitas? <span class="text-brand">*</span></legend>
+      <div class="group-err mt-3" data-group="servicio">
+        <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {[...servicios.map((s) => [s.id, s.titulo]), ['varios', 'Varios']].map(([id, t]) => (
+            <label class="chip relative"><input type="radio" name="servicio" value={t} data-id={id} checked={servicio === id} /><span class="justify-center text-center">{t}</span></label>
+          ))}
+        </div>
+        <p class="err">Elige un servicio.</p>
+      </div>
+    </fieldset>
+
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      <div>
+        <label for="f-nombre" class="mb-1.5 block text-sm font-bold">Nombre y apellido <span class="text-brand">*</span></label>
+        <div class="field"><Icon name="user" size={18} /><input id="f-nombre" name="nombre" class="input" autocomplete="name" placeholder="Ej.: María Pérez" data-rule="nombre" /></div>
+        <p class="err">Escribe tu nombre y apellido.</p>
+      </div>
+      <div>
+        <label for="f-cel" class="mb-1.5 block text-sm font-bold">Celular <span class="text-brand">*</span></label>
+        <div class="field"><Icon name="phone" size={18} /><input id="f-cel" name="celular" type="tel" inputmode="numeric" maxlength="11" class="input" autocomplete="tel-national" placeholder="9XX XXX XXX" data-rule="celular" /></div>
+        <p class="err">Ingresa un celular de 9 dígitos que empiece con 9.</p>
+      </div>
+      <div class="sm:col-span-2">
+        <label for="f-mail" class="mb-1.5 block text-sm font-bold">Correo</label>
+        <div class="field"><Icon name="mail" size={18} /><input id="f-mail" name="correo" type="email" class="input" autocomplete="email" placeholder="tu@empresa.com" data-rule="correo" /></div>
+        <p class="err">Revisa el formato del correo.</p>
+      </div>
+      <div class="sm:col-span-2">
+        <label for="f-msg" class="mb-1.5 block text-sm font-bold">Cuéntanos más <span class="text-brand">*</span></label>
+        <div class="field area"><Icon name="message" size={18} /><textarea id="f-msg" name="mensaje" rows="3" maxlength="800" class="input" placeholder="Ej.: Necesitamos amoblar una oficina con 20 puestos y una sala de reuniones." data-rule="mensaje"></textarea></div>
+        <p class="err">Cuéntanos un poco más (mínimo 15 caracteres).</p>
+      </div>
+    </div>
+
+    <div class="group-err mt-6" data-group="acepto">
+      <label class="flex cursor-pointer items-start gap-3 text-sm text-steel">
+        <input type="checkbox" name="acepto" class="mt-0.5 size-5 shrink-0 cursor-pointer accent-brand" />
+        <span>Acepto la <a href="/privacidad" class="font-semibold text-brand underline-offset-2 hover:underline">política de privacidad</a> y que me contacten sobre mi solicitud.</span>
+      </label>
+      <p class="err">Debes aceptar para continuar.</p>
+    </div>
+
+    <button class="btn-primary mt-7 h-14 w-full text-base">Enviar <Icon name="send" size={18} class="i-move" /></button>
+    <p class="mt-3 text-center text-xs text-steel">Los campos con <span class="text-brand">*</span> son obligatorios.</p>
+  </div>
+
+  <div class="hidden py-10 text-center" data-form-ok>
+    <div class="mx-auto grid size-20 place-items-center rounded-full bg-brand text-white shadow-xl shadow-brand/30"><Icon name="check" size={36} stroke={3} /></div>
+    <p class="mt-6 text-2xl font-extrabold uppercase">¡Solicitud lista!</p>
+    <p class="mx-auto mt-3 max-w-sm text-steel">Abrimos WhatsApp con tu solicitud lista para enviar. Si no se abrió, usa el botón.</p>
+    <div class="mt-7 flex flex-wrap justify-center gap-3">
+      <a href="#" target="_blank" rel="noopener" class="btn-primary" data-form-ok-link>Abrir <Icon name="arrow" size={18} class="i-move" /></a>
+      <button type="button" class="btn-outline" data-form-reset>Nueva</button>
+    </div>
+  </div>
+</form>
+
+<script>
+  const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s)!;
+  const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  for (const form of $$<HTMLFormElement>('[data-form]')) {
+    const rules: Record<string, (v: string) => boolean> = {
+      nombre: (v) => v.trim().split(/\s+/).filter((w) => w.length > 1).length >= 2,
+      celular: (v) => /^9\d{8}$/.test(v.replace(/\D/g, '')),
+      correo: (v) => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+      mensaje: (v) => v.trim().length >= 15,
+    };
+    const ruled = $$<HTMLInputElement>('[data-rule]', form);
+    const cel = form.elements.namedItem('celular') as HTMLInputElement;
+    const acepto = form.elements.namedItem('acepto') as HTMLInputElement;
+    cel.addEventListener('input', () => { const d = cel.value.replace(/\D/g, '').slice(0, 9); cel.value = [d.slice(0, 3), d.slice(3, 6), d.slice(6)].filter(Boolean).join(' '); });
+
+    const check = (i: HTMLInputElement) => {
+      const ok = rules[i.dataset.rule!](i.value);
+      const f = i.closest('.field')!;
+      f.classList.toggle('invalid', !ok); f.classList.toggle('valid', ok && i.value.trim() !== '');
+      return ok;
+    };
+    const group = (name: 'servicio' | 'acepto') => ({ g: $(`[data-group=${name}]`, form), ok: name === 'acepto' ? acepto.checked : !!form.querySelector(`[name=servicio]:checked`) });
+    ruled.forEach((i) => {
+      i.addEventListener('blur', () => { if (i.value.trim() || i.dataset.touched) { i.dataset.touched = '1'; check(i); } });
+      i.addEventListener('input', () => { if (i.dataset.touched) check(i); });
+    });
+    form.addEventListener('change', (e) => { const n = (e.target as HTMLInputElement).name; if (n === 'servicio' || n === 'acepto') { const r = group(n); if (r.ok) r.g.classList.remove('invalid'); } });
+
+    // Preselección del servicio: ?servicio=muebles o enlaces con data-servicio
+    const pre = (id: string | null) => { const r = id && form.querySelector<HTMLInputElement>(`[name=servicio][data-id="${id}"]`); if (r) { r.checked = true; group('servicio').g.classList.remove('invalid'); } };
+    pre(new URLSearchParams(location.search).get('servicio'));
+    $$('[data-servicio]').forEach((a) => a.addEventListener('click', () => pre(a.dataset.servicio!)));
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let ok = ruled.map((i) => { i.dataset.touched = '1'; return check(i); }).every(Boolean);
+      (['servicio', 'acepto'] as const).forEach((n) => { const r = group(n); r.g.classList.toggle('invalid', !r.ok); ok = ok && r.ok; });
+      if (!ok) {
+        form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake');
+        $('.invalid', form)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+        return;
+      }
+      const d = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      const t = (v?: string) => (v || '').trim();
+      const text = [
+        'Hola GProyectArq, quiero cotizar un proyecto.', '',
+        `Nombre: ${t(d.nombre)}`, `Celular: ${d.celular}`,
+        t(d.correo) && `Correo: ${t(d.correo)}`,
+        `Servicio: ${d.servicio}`, '', t(d.mensaje),
+      ].filter((l) => typeof l === 'string').join('\n');
+      const href = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`;
+      $<HTMLAnchorElement>('[data-form-ok-link]', form).href = href;
+      $('[data-form-body]', form).classList.add('hidden'); $('[data-form-ok]', form).classList.remove('hidden');
+      window.open(href, '_blank', 'noopener');
+    });
+    $('[data-form-reset]', form).addEventListener('click', () => {
+      form.reset(); $$('.field', form).forEach((f) => f.classList.remove('valid', 'invalid')); ruled.forEach((i) => delete i.dataset.touched);
+      $$('.group-err', form).forEach((g) => g.classList.remove('invalid'));
+      $('[data-form-ok]', form).classList.add('hidden'); $('[data-form-body]', form).classList.remove('hidden');
+    });
+  }
+</script>

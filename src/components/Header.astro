@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import { logo, nav } from '../data/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const active = (h: string) => (h === '/' ? path === '/' : path === h || path.startsWith(h + '/'));
+---
+<header id="top" class="fixed inset-x-0 top-0 z-50 transition-all duration-300" data-header>
+  <div class="container-x flex h-20 items-center justify-between gap-6">
+    <a href="/" class="shrink-0 transition hover:opacity-80" aria-label="GProyectArq, inicio">
+      <img src={logo} alt="GProyectArq" width="120" height="73" class="h-11 w-auto" />
+    </a>
+    <nav class="hidden items-center gap-7 lg:flex" aria-label="Principal">
+      {nav.map(({ t, h }) => (
+        <a href={h} aria-current={active(h) ? 'page' : undefined} class="group relative py-2 text-[13px] font-bold uppercase tracking-wider text-white/80 transition hover:text-white aria-[current=page]:text-white">
+          {t}<span class:list={['absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded bg-brand transition-transform duration-300 group-hover:scale-x-100', active(h) ? 'scale-x-100' : 'scale-x-0']}></span>
+        </a>
+      ))}
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="/contacto" class="btn-primary hidden sm:inline-flex">Cotizar <Icon name="arrow" size={18} class="i-move" /></a>
+      <button class="grid size-12 place-items-center rounded-full text-white transition hover:bg-white/10 lg:hidden" aria-label="Abrir menú" aria-expanded="false" data-menu-btn>
+        <Icon name="menu" size={24} />
+      </button>
+    </div>
+  </div>
+  <div class="hidden border-t border-white/10 bg-ink lg:hidden" data-menu>
+    <nav class="container-x flex flex-col py-4" aria-label="Móvil">
+      {nav.map(({ t, h }) => <a href={h} aria-current={active(h) ? 'page' : undefined} class="py-3 text-base font-bold uppercase tracking-wider text-white/80 aria-[current=page]:text-brand-light">{t}</a>)}
+      <a href="/contacto" class="btn-primary mt-3">Cotizar <Icon name="arrow" size={18} class="i-move" /></a>
+    </nav>
+  </div>
+</header>

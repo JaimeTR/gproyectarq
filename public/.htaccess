@@ -1,0 +1,13 @@
+# Hostinger (LiteSpeed/Apache): redirige las URLs de la web anterior y usa la página 404 propia.
+ErrorDocument 404 /404.html
+RewriteEngine On
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteRule ^nosotros\.html$ /nosotros [R=301,L]
+RewriteRule ^servicios\.html$ /servicios [R=301,L]
+RewriteRule ^proyectos\.html$ /proyectos [R=301,L]
+RewriteRule ^contacto\.html$ /contacto [R=301,L]
+RewriteRule ^proyectosdise.*interiores\.html$ /proyectos?cat=interiores [R=301,L]
+RewriteRule ^proyectosmueblesamedida\.html$ /proyectos?cat=muebles [R=301,L]
+RewriteRule ^proyectosidentidadcorporativa\.html$ /proyectos?cat=identidad [R=301,L]
+RewriteRule ^politicasdeprivacidad\.html$ /privacidad [R=301,L]
+RewriteRule ^terminosycondiciones\.html$ /terminos [R=301,L]

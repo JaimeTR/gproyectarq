@@ -1,0 +1,22 @@
+---
+import Legal from '../components/Legal.astro';
+import { contacto } from '../data/site';
+---
+<Legal title="Política de privacidad" description="Cómo GProyectArq SAC trata los datos personales que nos envías por la web.">
+  <h2>Responsable</h2>
+  <p>GProyectArq SAC, con domicilio en {contacto.direccion}, es responsable del tratamiento de los datos personales que nos proporcionas a través de este sitio web, conforme a la Ley N.º 29733, Ley de Protección de Datos Personales, y su reglamento.</p>
+  <h2>Datos que recopilamos</h2>
+  <p>Cuando completas el formulario de cotización recopilamos tu nombre y apellido, número de celular, correo electrónico (opcional), el servicio de interés y el mensaje que nos escribes.</p>
+  <h2>Para qué los usamos</h2>
+  <ul>
+    <li>Responder tu solicitud y enviarte una propuesta o cotización.</li>
+    <li>Coordinar visitas, mediciones y la ejecución del proyecto si decides contratarnos.</li>
+    <li>Enviarte información comercial sobre nuestros servicios, solo si lo aceptas.</li>
+  </ul>
+  <h2>Cómo se envían</h2>
+  <p>El formulario abre WhatsApp con tu mensaje ya escrito; tú decides si lo envías. Este sitio no guarda tus datos en una base de datos propia.</p>
+  <h2>Conservación y confidencialidad</h2>
+  <p>Conservamos tus datos solo el tiempo necesario para atender tu solicitud y la relación comercial. No los vendemos ni los compartimos con terceros, salvo obligación legal.</p>
+  <h2>Tus derechos</h2>
+  <p>Puedes ejercer tus derechos de acceso, rectificación, cancelación y oposición escribiendo a <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a>.</p>
+</Legal>

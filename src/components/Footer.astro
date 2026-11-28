@@ -1,0 +1,70 @@
+---
+import Icon from './Icon.astro';
+import { contacto, waLink, redes, logo, servicios, nav } from '../data/site';
+interface Props { cta?: boolean }
+const { cta = true } = Astro.props;
+const redIcon = { Facebook: 'facebook', Instagram: 'instagram', TikTok: 'tiktok', LinkedIn: 'linkedin' } as const;
+const year = new Date().getFullYear();
+---
+<footer class="relative overflow-hidden bg-ink text-white/70">
+  {cta && (
+    <div class="container-x relative z-10 pt-16">
+      <div class="reveal relative overflow-hidden rounded-[2rem] bg-brand p-8 text-white sm:p-12">
+        <div class="grid-white absolute inset-0"></div>
+        <div class="relative flex flex-wrap items-center justify-between gap-6">
+          <div>
+            <p class="text-2xl font-extrabold uppercase tracking-tight sm:text-3xl">¿Tienes un proyecto en mente?</p>
+            <p class="mt-2 text-white/80">Diseñamos, fabricamos e instalamos. Escríbenos hoy.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="/contacto" class="btn bg-white text-brand shadow-lg hover:-translate-y-0.5 hover:bg-ink hover:text-white">Cotizar <Icon name="arrow" size={18} class="i-move" /></a>
+            <a href={waLink()} target="_blank" rel="noopener" class="btn-ghost">WhatsApp <Icon name="message" size={18} /></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  )}
+  <div class="grid-white-soft">
+    <div class="container-x grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
+      <div>
+        <img src={logo} alt="GProyectArq" width="120" height="73" loading="lazy" class="h-12 w-auto" />
+        <p class="mt-5 max-w-xs">Diseño de interiores, identidad corporativa y muebles a medida con fábrica propia en Lima, Perú.</p>
+        <div class="mt-6 flex gap-2">
+          {redes.map((r) => (
+            <a href={r.url} target="_blank" rel="noopener" aria-label={r.nombre} class="grid size-11 place-items-center rounded-full border border-white/10 text-white transition duration-300 hover:-translate-y-1 hover:border-brand hover:bg-brand">
+              <Icon name={redIcon[r.nombre as keyof typeof redIcon]} size={18} />
+            </a>
+          ))}
+        </div>
+      </div>
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[.2em] text-white">Servicios</p>
+        <ul class="mt-5 space-y-3">{servicios.map((s) => <li><a href={`/servicios/${s.id}`} class="group inline-flex items-center gap-2 transition hover:text-white"><span class="h-px w-0 bg-brand transition-all group-hover:w-4"></span>{s.titulo}</a></li>)}</ul>
+      </div>
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[.2em] text-white">Empresa</p>
+        <ul class="mt-5 space-y-3">{nav.slice(1).map(({ t, h }) => <li><a href={h} class="group inline-flex items-center gap-2 transition hover:text-white"><span class="h-px w-0 bg-brand transition-all group-hover:w-4"></span>{t}</a></li>)}</ul>
+      </div>
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[.2em] text-white">Contacto</p>
+        <ul class="mt-5 space-y-3.5 text-sm">
+          <li class="flex gap-3"><Icon name="phone" size={18} class="shrink-0 text-brand" /><span><a href={`tel:+51${contacto.celular.replace(/\s/g, '')}`} class="hover:text-white">{contacto.celular}</a> · <a href="tel:+5114383531" class="hover:text-white">{contacto.fijo}</a></span></li>
+          <li class="flex gap-3"><Icon name="mail" size={18} class="shrink-0 text-brand" /><a href={`mailto:${contacto.correo}`} class="break-all hover:text-white">{contacto.correo}</a></li>
+          <li class="flex gap-3"><Icon name="pin" size={18} class="shrink-0 text-brand" /><a href={contacto.mapa} target="_blank" rel="noopener" class="hover:text-white">{contacto.direccion}</a></li>
+          <li class="flex gap-3"><Icon name="clock" size={18} class="shrink-0 text-brand" /><span>L–V 9:00–17:00 · Sáb 9:00–13:00</span></li>
+          <li class="flex gap-3"><Icon name="download" size={18} class="shrink-0 text-brand" /><a href={contacto.brochure} target="_blank" class="hover:text-white">Descargar brochure</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <div class="container-x flex flex-wrap items-center justify-between gap-4 py-6 text-sm">
+        <p>© {year} GProyectArq SAC. Todos los derechos reservados.</p>
+        <p class="flex items-center gap-5">
+          <a href="/privacidad" class="hover:text-white">Privacidad</a>
+          <a href="/terminos" class="hover:text-white">Términos</a>
+          <a href="#top" class="grid size-10 place-items-center rounded-full bg-white/5 text-white transition hover:-translate-y-1 hover:bg-brand" aria-label="Volver arriba"><Icon name="arrow" size={16} class="-rotate-90" /></a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>

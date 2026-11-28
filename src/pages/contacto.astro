@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Contacts from '../components/Contacts.astro';
+import { contacto, waLink, fabricaImg } from '../data/site';
+---
+<Base title="Contacto" description="Cotiza tu proyecto de diseño de interiores, identidad corporativa o muebles a medida. WhatsApp 924 974 888 · Chorrillos, Lima." cta={false}>
+  <PageHero title="Hablemos de tu proyecto" eyebrow="Contacto" image={fabricaImg} crumbs={[{ t: 'Contacto' }]}
+    text="Cuéntanos qué necesitas: un nuevo proyecto o la mejora de uno existente. Te respondemos por WhatsApp con una primera propuesta.">
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a href={waLink()} target="_blank" rel="noopener" class="btn-primary">WhatsApp <Icon name="message" size={18} /></a>
+      <a href={`tel:+51${contacto.celular.replace(/\s/g, '')}`} class="btn-ghost">Llamar <Icon name="phone" size={18} /></a>
+    </div>
+  </PageHero>
+
+  <section class="bg-blueprint relative overflow-hidden bg-mist py-20 sm:py-28">
+    <div class="container-x grid gap-12 lg:grid-cols-[.85fr_1.15fr]">
+      <div class="reveal" data-anim="left">
+        <p class="eyebrow"><span class="h-0.5 w-8 bg-brand"></span>Datos de contacto</p>
+        <h2 class="h2 mt-4 mb-10">Estamos para ayudarte</h2>
+        <Contacts />
+      </div>
+      <ContactForm />
+    </div>
+  </section>
+
+  <section class="relative bg-white">
+    <div class="container-x py-16">
+      <div class="reveal overflow-hidden rounded-[2rem] border border-ink/5 shadow-xl shadow-ink/10">
+        <iframe title="Ubicación de GProyectArq" src={contacto.mapaEmbed} class="h-[420px] w-full grayscale-[.4]" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+        <p class="flex items-center gap-3 font-bold"><Icon name="pin" size={20} class="text-brand" />{contacto.direccion}</p>
+        <a href={contacto.mapa} target="_blank" rel="noopener" class="btn-outline">Cómo llegar <Icon name="arrow" size={18} class="i-move" /></a>
+      </div>
+    </div>
+  </section>
+</Base>

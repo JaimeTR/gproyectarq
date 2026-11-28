@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Página no encontrada" cta={false}>
+  <section class="relative isolate flex min-h-[80vh] items-center overflow-hidden bg-ink pt-24 text-white">
+    <div class="grid-white absolute inset-0 -z-10"></div>
+    <div class="container-x hero-in text-center">
+      <p class="text-[7rem] font-extrabold leading-none text-brand sm:text-[10rem]">404</p>
+      <h1 class="mt-4 text-3xl font-extrabold uppercase sm:text-4xl">Esta página no existe</h1>
+      <p class="mx-auto mt-4 max-w-md text-white/75">Puede que el enlace haya cambiado. Te dejamos algunos atajos.</p>
+      <div class="mt-9 flex flex-wrap justify-center gap-3">
+        <a href="/" class="btn-primary">Inicio <Icon name="arrow" size={18} class="i-move" /></a>
+        <a href="/proyectos" class="btn-ghost">Proyectos <Icon name="arrow" size={18} class="i-move" /></a>
+      </div>
+    </div>
+  </section>
+</Base>

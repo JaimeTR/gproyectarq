@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { proyectos, categorias, clientes, contacto } from '../../data/site';
+const btn = 'rounded-full border border-ink/15 bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-wide transition hover:border-brand hover:text-brand aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white';
+---
+<Base title="Proyectos" description="Proyectos culminados de diseño de interiores, identidad corporativa y muebles a medida para SANNA, Crisol, Plaza San Miguel, JNE y más.">
+  <PageHero title="Proyectos culminados" eyebrow="Portafolio" image={proyectos[2].imagen} crumbs={[{ t: 'Proyectos' }]}
+    text="Oficinas, tiendas, clínicas, centros comerciales y ferias. Cada proyecto, diseñado, fabricado e instalado por nuestro equipo.">
+    <dl class="mt-10 flex flex-wrap gap-x-12 gap-y-4">
+      <div><dt class="text-xs font-semibold uppercase tracking-wider text-white/60">Proyectos</dt><dd class="text-3xl font-extrabold">{proyectos.length}+</dd></div>
+      <div><dt class="text-xs font-semibold uppercase tracking-wider text-white/60">Marcas</dt><dd class="text-3xl font-extrabold">{clientes.length}+</dd></div>
+      <div><dt class="text-xs font-semibold uppercase tracking-wider text-white/60">Servicios</dt><dd class="text-3xl font-extrabold">3</dd></div>
+    </dl>
+  </PageHero>
+
+  <section class="bg-blueprint relative min-h-[60vh] bg-white py-16 sm:py-24">
+    <div class="container-x">
+      <div class="reveal flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar proyectos">
+          <button class={btn} aria-pressed="true" data-filter="all">Todos</button>
+          {Object.entries(categorias).map(([k, v]) => <button class={btn} aria-pressed="false" data-filter={k}>{v}</button>)}
+        </div>
+        <p class="text-sm font-semibold text-steel"><span data-count>{proyectos.length}</span> proyectos</p>
+      </div>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-grid>
+        {proyectos.map((p, i) => <ProjectCard p={p} delay={(i % 3) * 80} />)}
+      </div>
+      <div class="reveal mt-16 flex flex-wrap items-center justify-between gap-6 rounded-[2rem] border border-ink/5 bg-white/80 p-8 backdrop-blur">
+        <div>
+          <p class="text-xl font-extrabold uppercase">¿Quieres ver más trabajos?</p>
+          <p class="mt-1 text-steel">Descarga nuestro brochure con el portafolio completo.</p>
+        </div>
+        <a href={contacto.brochure} target="_blank" class="btn-primary">Brochure <Icon name="download" size={18} class="i-move i-down" /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const filters = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const items = [...document.querySelectorAll<HTMLElement>('.project')];
+  const count = document.querySelector('[data-count]')!;
+  const apply = (cat: string) => {
+    filters.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.filter === cat)));
+    let n = 0;
+    items.forEach((it) => { it.hidden = cat !== 'all' && it.dataset.cat !== cat; if (!it.hidden) { n++; it.classList.add('is-in'); } });
+    count.textContent = String(n);
+  };
+  filters.forEach((f) => f.addEventListener('click', () => {
+    apply(f.dataset.filter!);
+    const u = new URL(location.href); f.dataset.filter === 'all' ? u.searchParams.delete('cat') : u.searchParams.set('cat', f.dataset.filter!); history.replaceState(null, '', u);
+  }));
+  const cat = new URLSearchParams(location.search).get('cat');
+  if (cat && filters.some((f) => f.dataset.filter === cat)) apply(cat);
+</script>

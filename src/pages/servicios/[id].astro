@@ -1,0 +1,126 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionTitle from '../../components/SectionTitle.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { servicios, proyectos, proceso, waLink } from '../../data/site';
+
+export function getStaticPaths() {
+  return servicios.map((s) => ({ params: { id: s.id }, props: { s } }));
+}
+const { s } = Astro.props;
+const relacionados = proyectos.filter((p) => p.cat === s.id);
+const otros = servicios.filter((x) => x.id !== s.id);
+const servIcon = { interiores: 'sofa', identidad: 'badge', muebles: 'hammer' } as const;
+const destIcon = ['badge', 'users', 'heart', 'shield', 'check', 'factory'] as const;
+const pasoIcon = ['ruler', 'factory', 'hammer', 'check'] as const;
+---
+<Base title={s.titulo} description={s.resumen} image={s.imagen}>
+  <PageHero title={s.tituloLargo} eyebrow="Servicio" image={s.imagen} text={s.resumen} crumbs={[{ t: 'Servicios', h: '/servicios' }, { t: s.titulo }]}>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a href="#cotizar" data-servicio={s.id} class="btn-primary">Cotizar <Icon name="arrow" size={18} class="i-move" /></a>
+      <a href={waLink(`Hola GProyectArq, quiero información sobre ${s.titulo.toLowerCase()}.`)} target="_blank" rel="noopener" class="btn-ghost">WhatsApp <Icon name="message" size={18} /></a>
+    </div>
+  </PageHero>
+
+  <!-- INTRO + QUÉ INCLUYE -->
+  <section class="bg-blueprint relative overflow-hidden bg-white py-20 sm:py-28">
+    <div class="container-x grid gap-14 lg:grid-cols-[1.1fr_.9fr]">
+      <div class="reveal" data-anim="left">
+        <p class="eyebrow"><span class="h-0.5 w-8 bg-brand"></span>El servicio</p>
+        <h2 class="h2 mt-4">{s.titulo}</h2>
+        {s.intro.map((t) => <p class="mt-6 text-lg text-steel">{t}</p>)}
+        <img src={s.portada} alt={s.titulo} loading="lazy" class="mt-10 aspect-[16/9] w-full rounded-[2rem] object-cover shadow-xl shadow-ink/10" />
+      </div>
+      <aside class="reveal lg:pt-14" data-anim="right">
+        <div class="sticky top-28 rounded-[2rem] bg-ink p-8 text-white">
+          <div class="grid-white pointer-events-none absolute inset-0 rounded-[2rem]"></div>
+          <div class="relative">
+            <span class="grid size-14 place-items-center rounded-2xl bg-brand"><Icon name={servIcon[s.id]} size={26} /></span>
+            <p class="mt-6 text-xl font-extrabold uppercase">Qué incluye</p>
+            <ul class="mt-5 space-y-3.5">
+              {s.incluye.map((x) => <li class="flex items-center gap-3 text-white/85"><span class="grid size-6 shrink-0 place-items-center rounded-full bg-brand/25 text-brand-light"><Icon name="check" size={13} stroke={3} /></span>{x}</li>)}
+            </ul>
+            <a href="#cotizar" data-servicio={s.id} class="btn-primary mt-8 w-full">Cotizar <Icon name="arrow" size={18} class="i-move" /></a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- DESTACADOS -->
+  <section class="relative overflow-hidden bg-brand py-20 text-white sm:py-24">
+    <div class="grid-white absolute inset-0"></div>
+    <div class="container-x relative">
+      <SectionTitle title="Aspectos destacados" light />
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {s.destacados.map((d, i) => (
+          <div class="reveal group rounded-3xl border border-white/15 bg-white/5 p-7 backdrop-blur transition duration-300 hover:-translate-y-1.5 hover:bg-white/10" data-anim="zoom" style={`transition-delay:${i * 70}ms`}>
+            <span class="grid size-12 place-items-center rounded-2xl bg-white text-brand transition group-hover:rotate-6"><Icon name={destIcon[i % destIcon.length]} size={22} /></span>
+            <h3 class="mt-5 text-lg font-extrabold uppercase">{d.t}</h3>
+            <p class="mt-2 text-white/85">{d.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="bg-blueprint relative bg-white py-20 sm:py-24">
+    <div class="container-x">
+      <SectionTitle eyebrow="Proceso" title="Así trabajamos tu proyecto" />
+      <ol class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {proceso.map((p, i) => (
+          <li class="reveal relative rounded-3xl border border-ink/5 bg-white/80 p-6 shadow-sm backdrop-blur" style={`transition-delay:${i * 90}ms`}>
+            <div class="flex items-center justify-between">
+              <span class="grid size-12 place-items-center rounded-2xl bg-brand-light text-brand"><Icon name={pasoIcon[i]} size={22} /></span>
+              <span class="text-4xl font-extrabold text-brand/15">0{i + 1}</span>
+            </div>
+            <h3 class="mt-5 text-lg font-extrabold uppercase">{p.paso}</h3>
+            <p class="mt-2 text-steel">{p.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- PROYECTOS RELACIONADOS -->
+  {relacionados.length > 0 && (
+    <section class="relative overflow-hidden bg-ink py-20 text-white sm:py-24">
+      <div class="grid-white absolute inset-0"></div>
+      <div class="container-x relative">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <SectionTitle eyebrow="Proyectos" title={`${s.titulo} en obra`} light />
+          <a href={`/proyectos?cat=${s.id}`} class="btn-ghost reveal">Ver todos <Icon name="arrow" size={18} class="i-move" /></a>
+        </div>
+        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {relacionados.map((p, i) => <ProjectCard p={p} delay={i * 80} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- COTIZAR -->
+  <section id="cotizar" class="bg-blueprint relative overflow-hidden bg-mist py-20 sm:py-28">
+    <div class="container-x grid gap-12 lg:grid-cols-[.85fr_1.15fr]">
+      <div class="reveal" data-anim="left">
+        <p class="eyebrow"><span class="h-0.5 w-8 bg-brand"></span>Cotización</p>
+        <h2 class="h2 mt-4">Cotiza tu proyecto de {s.titulo.toLowerCase()}</h2>
+        <p class="mt-5 text-lg text-steel">Cuéntanos qué necesitas y te respondemos por WhatsApp con una primera propuesta.</p>
+        <p class="mt-10 text-xs font-bold uppercase tracking-[.2em] text-steel">Otros servicios</p>
+        <div class="mt-4 space-y-3">
+          {otros.map((o) => (
+            <a href={`/servicios/${o.id}`} class="group flex items-center gap-4 rounded-2xl border border-ink/5 bg-white/80 p-3 pr-5 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-lg hover:shadow-brand/10">
+              <img src={o.imagen} alt="" loading="lazy" class="size-16 rounded-xl object-cover" />
+              <span class="font-extrabold uppercase">{o.titulo}</span>
+              <Icon name="arrow" size={18} class="i-move ml-auto text-steel/50 group-hover:text-brand" />
+            </a>
+          ))}
+        </div>
+      </div>
+      <ContactForm servicio={s.id} />
+    </div>
+  </section>
+</Base>

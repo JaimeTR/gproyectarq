@@ -1,0 +1,16 @@
+---
+import Legal from '../components/Legal.astro';
+import { contacto } from '../data/site';
+---
+<Legal title="Términos y condiciones" description="Condiciones de uso del sitio web de GProyectArq SAC.">
+  <h2>Uso del sitio</h2>
+  <p>Este sitio web es de GProyectArq SAC y tiene fines informativos sobre nuestros servicios de diseño de interiores, identidad corporativa y muebles a medida. Al usarlo aceptas estos términos.</p>
+  <h2>Cotizaciones</h2>
+  <p>La información y los precios referenciales que compartimos por la web o WhatsApp no constituyen una oferta vinculante. Cada proyecto se cotiza por escrito según medidas, materiales y alcance, y la propuesta formal indica su vigencia.</p>
+  <h2>Propiedad intelectual</h2>
+  <p>Los textos, fotografías, diseños y marcas de este sitio pertenecen a GProyectArq SAC o a sus clientes, y no pueden usarse sin autorización. Los logotipos de clientes se muestran como referencia de trabajos realizados.</p>
+  <h2>Enlaces externos</h2>
+  <p>El sitio puede enlazar a WhatsApp, redes sociales o mapas. No somos responsables del contenido ni de las políticas de esos servicios.</p>
+  <h2>Contacto</h2>
+  <p>Para cualquier consulta sobre estos términos escríbenos a <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a> o al {contacto.celular}.</p>
+</Legal>

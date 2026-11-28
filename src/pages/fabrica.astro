@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { fabricaImg, proceso, proyectos, servicios } from '../data/site';
+const pasoIcon = ['ruler', 'factory', 'hammer', 'check'] as const;
+const ventajas = [
+  { ic: 'factory', t: 'Producción en serie', d: 'Replicamos el mismo estándar en todas tus sedes o tiendas.' },
+  { ic: 'ruler', t: 'Piezas a medida', d: 'Cada mueble se fabrica con las medidas reales de tu espacio.' },
+  { ic: 'shield', t: 'Control de calidad', d: 'Revisamos cada pieza antes de salir de planta.' },
+  { ic: 'clock', t: 'Plazos cumplidos', d: 'Prefabricamos en planta para reducir el tiempo en obra.' },
+  { ic: 'badge', t: 'Precios de fábrica', d: 'Sin intermediarios: tratas directo con quien fabrica.' },
+  { ic: 'users', t: 'Equipo propio', d: 'Carpinteros, técnicos e instaladores de nuestro equipo.' },
+] as const;
+const muebles = proyectos.filter((p) => p.cat === 'muebles').concat(proyectos.filter((p) => p.cat !== 'muebles')).slice(0, 3);
+---
+<Base title="Fábrica" description="Fábrica propia de muebles a medida en Chorrillos, Lima. Producción en serie y piezas únicas con control de calidad y precios de fábrica.">
+  <PageHero title="Fabricamos nosotros mismos" eyebrow="Nuestra fábrica" image={fabricaImg} crumbs={[{ t: 'Fábrica' }]}
+    text="Una planta moderna y equipada en Chorrillos, Lima, para producir muebles a medida y en serie con la mejor relación calidad-precio.">
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a href="/contacto?servicio=muebles" class="btn-primary">Cotizar <Icon name="arrow" size={18} class="i-move" /></a>
+      <a href="/servicios/muebles" class="btn-ghost">Muebles <Icon name="arrow" size={18} class="i-move" /></a>
+    </div>
+  </PageHero>
+
+  <section class="bg-blueprint relative bg-white py-20 sm:py-28">
+    <div class="container-x grid items-center gap-14 lg:grid-cols-2">
+      <div class="reveal" data-anim="left">
+        <p class="eyebrow"><span class="h-0.5 w-8 bg-brand"></span>Producción propia</p>
+        <h2 class="h2 mt-4">Del plano a la pieza terminada</h2>
+        <p class="mt-6 text-lg text-steel">Contar con fábrica propia nos permite controlar cada etapa: el diseño se convierte en planos de producción, fabricamos, ensamblamos y llevamos todo listo para instalar.</p>
+        <p class="mt-4 text-lg text-steel">Así ofrecemos trato personalizado, materiales y acabados actualizados, y precios muy competitivos tanto para una pieza única como para cientos de unidades.</p>
+      </div>
+      <div class="reveal relative" data-anim="right">
+        <img src={servicios[2].portada} alt="Carpintero trabajando en la fábrica" loading="lazy" class="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-2xl shadow-ink/15" />
+        <div class="absolute -bottom-6 -left-2 rounded-3xl bg-brand p-6 text-white shadow-xl shadow-brand/30 sm:-left-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-white/80">Ubicación</p>
+          <p class="text-xl font-extrabold uppercase">Chorrillos, Lima</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden bg-ink py-20 text-white sm:py-24">
+    <div class="grid-white absolute inset-0"></div>
+    <div class="container-x relative">
+      <SectionTitle eyebrow="Ventajas" title="Lo que gana tu proyecto" light />
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {ventajas.map((v, i) => (
+          <div class="reveal group rounded-3xl border border-white/10 bg-graphite/80 p-7 transition duration-300 hover:-translate-y-1.5 hover:border-brand/40" data-anim="zoom" style={`transition-delay:${i * 70}ms`}>
+            <span class="grid size-12 place-items-center rounded-2xl bg-brand transition group-hover:rotate-6"><Icon name={v.ic} size={22} /></span>
+            <h3 class="mt-5 text-lg font-extrabold uppercase">{v.t}</h3>
+            <p class="mt-2 text-white/75">{v.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden bg-brand py-20 text-white sm:py-24">
+    <div class="grid-white absolute inset-0"></div>
+    <div class="container-x relative">
+      <SectionTitle title="Nuestro proceso de producción" light />
+      <ol class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {proceso.map((p, i) => (
+          <li class="reveal group rounded-3xl border border-white/15 bg-white/5 p-6 backdrop-blur transition duration-300 hover:-translate-y-1.5 hover:bg-white/10" style={`transition-delay:${i * 90}ms`}>
+            <div class="flex items-center justify-between">
+              <span class="grid size-12 place-items-center rounded-2xl bg-white text-brand transition duration-300 group-hover:scale-110"><Icon name={pasoIcon[i]} size={22} /></span>
+              <span class="text-4xl font-extrabold text-white/20">0{i + 1}</span>
+            </div>
+            <h3 class="mt-5 text-xl font-extrabold uppercase">{p.paso}</h3>
+            <p class="mt-2 text-white/85">{p.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-blueprint relative bg-white py-20 sm:py-24">
+    <div class="container-x">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <SectionTitle eyebrow="Hecho en nuestra fábrica" title="Proyectos fabricados por nosotros" />
+        <a href="/proyectos?cat=muebles" class="btn-outline reveal">Ver más <Icon name="arrow" size={18} class="i-move" /></a>
+      </div>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {muebles.map((p, i) => <ProjectCard p={p} delay={i * 80} />)}
+      </div>
+    </div>
+  </section>
+</Base>

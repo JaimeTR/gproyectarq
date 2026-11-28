@@ -1,0 +1,26 @@
+---
+// Cabecera de páginas interiores: imagen de fondo, cuadrícula blanca y migas de pan.
+import Icon from './Icon.astro';
+interface Props { title: string; eyebrow?: string; text?: string; image?: string; crumbs?: { t: string; h?: string }[] }
+const { title, eyebrow, text, image, crumbs = [] } = Astro.props;
+---
+<section class="relative isolate overflow-hidden bg-ink pb-16 pt-36 text-white sm:pb-20 sm:pt-44">
+  {image && <img src={image} alt="" class="hero-zoom absolute inset-0 -z-20 size-full object-cover" />}
+  <div class="absolute inset-0 -z-10 bg-ink/75"></div>
+  <div class="grid-white absolute inset-0 -z-10"></div>
+  <div class="container-x hero-in">
+    <nav aria-label="Ruta" class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-white/60">
+      <a href="/" class="transition hover:text-white">Inicio</a>
+      {crumbs.map((c) => (
+        <>
+          <Icon name="arrow" size={12} />
+          {c.h ? <a href={c.h} class="transition hover:text-white">{c.t}</a> : <span class="text-brand-light" aria-current="page">{c.t}</span>}
+        </>
+      ))}
+    </nav>
+    {eyebrow && <p class="eyebrow mt-8 text-brand-light"><span class="h-0.5 w-8 bg-brand"></span>{eyebrow}</p>}
+    <h1 class="mt-4 max-w-4xl text-4xl font-extrabold uppercase leading-[1.03] tracking-tight sm:text-5xl lg:text-6xl">{title}</h1>
+    {text && <p class="mt-6 max-w-2xl text-lg text-white/80">{text}</p>}
+    <slot />
+  </div>
+</section>

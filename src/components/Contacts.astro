@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import { contacto } from '../data/site';
+const items = [
+  ['phone', 'Celular / WhatsApp', contacto.celular, `tel:+51${contacto.celular.replace(/\s/g, '')}`],
+  ['phone', 'Teléfono fijo', contacto.fijo, 'tel:+5114383531'],
+  ['mail', 'Correo', contacto.correo, `mailto:${contacto.correo}`],
+  ['pin', 'Dirección', contacto.direccion, contacto.mapa],
+] as const;
+---
+<ul class="space-y-3">
+  {items.map(([ic, label, val, href]) => (
+    <li>
+      <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener" class="group flex items-center gap-4 rounded-2xl border border-ink/5 bg-white/80 p-4 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-lg hover:shadow-brand/10">
+        <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-light text-brand transition group-hover:bg-brand group-hover:text-white"><Icon name={ic} size={20} /></span>
+        <span class="min-w-0"><span class="block text-xs font-semibold uppercase tracking-wider text-steel">{label}</span><span class="block break-words font-bold">{val}</span></span>
+        <Icon name="arrow" size={18} class="i-move ml-auto shrink-0 text-steel/50 group-hover:text-brand" />
+      </a>
+    </li>
+  ))}
+</ul>
+<div class="mt-6 flex gap-4 rounded-2xl bg-ink p-5 text-white">
+  <Icon name="clock" size={22} class="mt-0.5 shrink-0 text-brand-light" />
+  <div class="w-full text-sm">
+    <p class="font-bold uppercase tracking-wider">Horario de atención</p>
+    {contacto.horario.map(([d, h]) => <p class="mt-1.5 flex justify-between gap-4 text-white/80"><span>{d}</span><span class="whitespace-nowrap font-semibold text-white">{h}</span></p>)}
+  </div>
+</div>

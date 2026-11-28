@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionTitle from '../../components/SectionTitle.astro';
+import { servicios, valores, proceso, contacto } from '../../data/site';
+const servIcon = { interiores: 'sofa', identidad: 'badge', muebles: 'hammer' } as const;
+const valorIcon = ['badge', 'factory', 'heart', 'check'] as const;
+const pasoIcon = ['ruler', 'factory', 'hammer', 'check'] as const;
+---
+<Base title="Servicios" description="Diseño de interiores, identidad corporativa y muebles a medida en Lima. Diseñamos, fabricamos e instalamos con fábrica propia.">
+  <PageHero title="Nuestros servicios" eyebrow="Qué hacemos" image={servicios[0].imagen} crumbs={[{ t: 'Servicios' }]}
+    text="Tres líneas de trabajo con un mismo equipo: diseñamos, fabricamos en nuestra planta e instalamos.">
+    <div class="mt-9 flex flex-wrap gap-3">
+      {servicios.map((s) => <a href={`#${s.id}`} class="btn-ghost">{s.titulo} <Icon name="arrow-down" size={16} class="i-move i-down" /></a>)}
+    </div>
+  </PageHero>
+
+  {servicios.map((s, i) => (
+    <section id={s.id} class:list={['relative overflow-hidden py-20 sm:py-28', i % 2 ? 'bg-mist' : 'bg-white', 'bg-blueprint']}>
+      <div class="container-x grid items-center gap-12 lg:grid-cols-2">
+        <div class:list={['reveal relative', i % 2 && 'lg:order-2']} data-anim={i % 2 ? 'right' : 'left'}>
+          <a href={`/servicios/${s.id}`} class="group block overflow-hidden rounded-[2rem] shadow-2xl shadow-ink/15">
+            <img src={s.imagen} alt={s.titulo} loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
+          </a>
+          <span class="absolute -top-5 left-6 grid size-16 place-items-center rounded-2xl bg-brand text-white shadow-xl shadow-brand/30"><Icon name={servIcon[s.id]} size={28} /></span>
+        </div>
+        <div class="reveal" data-anim={i % 2 ? 'left' : 'right'}>
+          <p class="eyebrow"><span class="h-0.5 w-8 bg-brand"></span>0{i + 1} · Servicio</p>
+          <h2 class="h2 mt-4">{s.titulo}</h2>
+          <p class="mt-6 text-lg text-steel">{s.intro[0]}</p>
+          <ul class="mt-7 grid gap-3 sm:grid-cols-2">
+            {s.destacados.map((d) => (
+              <li class="flex items-center gap-3 font-semibold"><span class="grid size-6 shrink-0 place-items-center rounded-full bg-brand-light text-brand"><Icon name="check" size={13} stroke={3} /></span>{d.t}</li>
+            ))}
+          </ul>
+          <div class="mt-9 flex flex-wrap gap-3">
+            <a href={`/servicios/${s.id}`} class="btn-primary">Ver más <Icon name="arrow" size={18} class="i-move" /></a>
+            <a href={`/contacto?servicio=${s.id}`} class="btn-outline">Cotizar <Icon name="arrow" size={18} class="i-move" /></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <!-- PROCESO -->
+  <section class="relative overflow-hidden bg-ink py-20 text-white sm:py-24">
+    <div class="grid-white absolute inset-0"></div>
+    <div class="container-x relative">
+      <SectionTitle eyebrow="Cómo trabajamos" title="Un solo equipo de principio a fin" light />
+      <ol class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {proceso.map((p, i) => (
+          <li class="reveal group rounded-3xl border border-white/10 bg-graphite/80 p-6 transition duration-300 hover:-translate-y-1.5 hover:border-brand/40" style={`transition-delay:${i * 90}ms`}>
+            <div class="flex items-center justify-between">
+              <span class="grid size-12 place-items-center rounded-2xl bg-brand text-white transition duration-300 group-hover:scale-110"><Icon name={pasoIcon[i]} size={22} /></span>
+              <span class="text-4xl font-extrabold text-white/15">0{i + 1}</span>
+            </div>
+            <h3 class="mt-5 text-xl font-extrabold uppercase">{p.paso}</h3>
+            <p class="mt-2 text-white/75">{p.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- VALORES -->
+  <section class="bg-blueprint relative bg-white py-20 sm:py-24">
+    <div class="container-x">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <SectionTitle eyebrow="Ventajas" title="Por qué trabajar con nosotros" />
+        <a href={contacto.brochure} target="_blank" class="btn-outline reveal">Brochure <Icon name="download" size={18} class="i-move i-down" /></a>
+      </div>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {valores.map((v, i) => (
+          <div class="reveal group rounded-3xl border border-ink/5 bg-white/80 p-7 shadow-sm backdrop-blur transition duration-300 hover:-translate-y-1.5 hover:border-brand/30 hover:shadow-xl hover:shadow-brand/10" data-anim="zoom" style={`transition-delay:${i * 90}ms`}>
+            <span class="grid size-12 place-items-center rounded-2xl bg-brand-light text-brand transition group-hover:rotate-6 group-hover:bg-brand group-hover:text-white"><Icon name={valorIcon[i]} size={22} /></span>
+            <h3 class="mt-5 text-lg font-bold">{v.titulo}</h3>
+            <p class="mt-2 text-steel">{v.texto}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

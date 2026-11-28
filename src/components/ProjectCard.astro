@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+import { categorias, type Proyecto } from '../data/site';
+interface Props { p: Proyecto; class?: string; tall?: boolean; delay?: number }
+const { p, class: cls = '', tall = false, delay = 0 } = Astro.props;
+---
+<a href={`/proyectos/${p.slug}`} class:list={['project reveal group relative block overflow-hidden rounded-3xl bg-mist transition duration-500 hover:shadow-2xl hover:shadow-ink/20', cls]} data-anim="zoom" data-cat={p.cat} style={`transition-delay:${delay}ms`}>
+  <img src={p.imagen} alt={`${p.cliente}: ${p.trabajo}`} loading="lazy" class:list={['size-full object-cover transition duration-700 group-hover:scale-110', tall ? 'aspect-[4/3] lg:absolute lg:inset-0 lg:aspect-auto' : 'aspect-[4/3]']} />
+  <span class="absolute inset-0 bg-ink/40 transition duration-500 group-hover:bg-brand/60"></span>
+  <span class="absolute right-4 top-4 grid size-11 scale-75 place-items-center rounded-full bg-white text-brand opacity-0 transition duration-500 group-hover:scale-100 group-hover:opacity-100"><Icon name="arrow" size={18} class="-rotate-45" /></span>
+  <span class="absolute inset-x-0 bottom-0 p-5 text-white transition duration-500 group-hover:-translate-y-1">
+    <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-light">{categorias[p.cat]}</span>
+    <span class="mt-1 block text-lg font-extrabold uppercase leading-tight">{p.cliente}</span>
+    <span class="block text-sm text-white/80">{p.trabajo}</span>
+  </span>
+</a>
