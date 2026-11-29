@@ -25,14 +25,14 @@ const destacados = proyectos.slice(0, 5);
           <span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-75"></span><span class="relative inline-flex size-2 rounded-full bg-brand"></span></span>
           Fábrica propia en Chorrillos, Lima
         </p>
-        <h1 class="max-w-4xl text-4xl font-extrabold uppercase leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
+        <h1 class="max-w-4xl text-[clamp(1.625rem,8vw,2.25rem)] font-extrabold uppercase leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
           Diseñamos espacios, <span class="text-brand-light/90">creamos experiencias</span>
         </h1>
         <p class="mt-6 max-w-2xl text-lg text-white/80 sm:text-xl">
           Diseño de interiores, identidad corporativa y muebles a medida para oficinas, tiendas y clínicas. Del plano a la instalación, con un solo equipo.
         </p>
         <div class="mt-9 flex flex-wrap gap-3">
-          <a href={contacto.brochure} target="_blank" rel="noopener" class="btn-primary">Descargar brochure <Icon name="download" size={18} class="i-move i-down" /></a>
+          <a href={contacto.brochure} class="btn-primary">Ver brochure <Icon name="arrow" size={18} class="i-move" /></a>
           <a href="/proyectos" class="btn-ghost">Proyectos <Icon name="arrow" size={18} class="i-move" /></a>
         </div>
       </div>
@@ -175,7 +175,7 @@ const destacados = proyectos.slice(0, 5);
 
   <!-- CONTACTO -->
   <section id="contacto" class="bg-blueprint relative overflow-hidden bg-mist py-20 sm:py-28">
-    <div class="container-x relative grid gap-12 lg:grid-cols-[.85fr_1.15fr]">
+    <div class="container-x relative grid grid-cols-1 gap-12 lg:grid-cols-[.85fr_1.15fr]">
       <div class="reveal" data-anim="left">
         <p class="eyebrow"><span class="h-0.5 w-8 bg-brand"></span>Contacto</p>
         <h2 class="h2 mt-4">Cuéntanos tu proyecto</h2>

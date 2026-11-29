@@ -17,7 +17,7 @@ const active = (h: string) => (h === '/' ? path === '/' : path === h || path.sta
       ))}
     </nav>
     <div class="flex items-center gap-2">
-      <a href={contacto.brochure} target="_blank" rel="noopener" class="btn-primary hidden sm:inline-flex"><span class="xl:hidden">Brochure</span><span class="hidden xl:inline">Descargar brochure</span> <Icon name="download" size={18} class="i-move i-down" /></a>
+      <a href={contacto.brochure} class="btn-primary hidden sm:inline-flex"><span class="xl:hidden">Brochure</span><span class="hidden xl:inline">Ver brochure</span> <Icon name="arrow" size={18} class="i-move" /></a>
       <button class="grid size-12 place-items-center rounded-full text-white transition hover:bg-white/10 lg:hidden" aria-label="Abrir menú" aria-expanded="false" data-menu-btn>
         <Icon name="menu" size={24} />
       </button>
@@ -26,7 +26,7 @@ const active = (h: string) => (h === '/' ? path === '/' : path === h || path.sta
   <div class="hidden border-t border-white/10 bg-ink lg:hidden" data-menu>
     <nav class="container-x flex flex-col py-4" aria-label="Móvil">
       {nav.map(({ t, h }) => <a href={h} aria-current={active(h) ? 'page' : undefined} class="py-3 text-base font-bold uppercase tracking-wider text-white/80 aria-[current=page]:text-brand-light">{t}</a>)}
-      <a href={contacto.brochure} target="_blank" rel="noopener" class="btn-primary mt-3">Descargar brochure <Icon name="download" size={18} class="i-move i-down" /></a>
+      <a href={contacto.brochure} class="btn-primary mt-3">Ver brochure <Icon name="arrow" size={18} class="i-move" /></a>
     </nav>
   </div>
 </header>

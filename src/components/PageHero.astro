@@ -19,7 +19,7 @@ const { title, eyebrow, text, image, crumbs = [] } = Astro.props;
       ))}
     </nav>
     {eyebrow && <p class="eyebrow mt-8 text-brand-light"><span class="h-0.5 w-8 bg-brand"></span>{eyebrow}</p>}
-    <h1 class="mt-4 max-w-4xl text-4xl font-extrabold uppercase leading-[1.03] tracking-tight sm:text-5xl lg:text-6xl">{title}</h1>
+    <h1 class="mt-4 max-w-4xl text-[clamp(1.625rem,8vw,2.25rem)] font-extrabold uppercase leading-[1.03] tracking-tight sm:text-5xl lg:text-6xl">{title}</h1>
     {text && <p class="mt-6 max-w-2xl text-lg text-white/80">{text}</p>}
     <slot />
   </div>

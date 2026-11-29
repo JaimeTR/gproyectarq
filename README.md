@@ -30,7 +30,15 @@ Cada proyecto agregado ahí genera su página en `/proyectos/<slug>`.
 | `/proyectos` y `/proyectos/<slug>` | Portafolio con filtros y página de detalle por proyecto |
 | `/fabrica` | Fábrica propia y proceso de producción |
 | `/contacto` | Formulario, datos y mapa |
+| `/brochure` | Brochure online, con opciones de ver y descargar el PDF |
 | `/privacidad`, `/terminos`, `/404` | Páginas legales y de error |
+
+Para cambiar el brochure: reemplaza `public/brochuregproyectarq.pdf`, regenera las imágenes (requiere [Poppler](https://poppler.freedesktop.org)) y actualiza `brochurePaginas` en `src/data/site.ts`:
+
+```bash
+rm public/img/brochure/*
+pdftoppm -jpeg -jpegopt quality=72,optimize=y -scale-to-x 1600 -scale-to-y -1 public/brochuregproyectarq.pdf public/img/brochure/p
+```
 
 `public/.htaccess` redirige las URLs antiguas (`nosotros.html`, `proyectos.html`, etc.) a las nuevas.
 

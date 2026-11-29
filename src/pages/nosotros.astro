@@ -36,8 +36,8 @@ const valorIcon = ['badge', 'factory', 'heart', 'check'] as const;
     <div class="grid-white absolute inset-0"></div>
     <div class="container-x relative">
       <SectionTitle eyebrow="Trayectoria" title="Así hemos crecido" light />
-      <ol class="relative mt-14 grid gap-8 md:grid-cols-4">
-        <span class="absolute left-0 right-0 top-6 hidden h-px bg-white/15 md:block"></span>
+      <ol class="relative mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <span class="absolute left-0 right-0 top-6 hidden h-px bg-white/15 lg:block"></span>
         {historia.map((h, i) => (
           <li class="reveal relative" style={`transition-delay:${i * 110}ms`}>
             <span class="relative grid size-12 place-items-center rounded-full bg-brand text-sm font-extrabold ring-8 ring-ink">{i + 1}</span>

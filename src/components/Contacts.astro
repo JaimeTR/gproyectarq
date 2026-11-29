@@ -13,7 +13,7 @@ const items = [
     <li>
       <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener" class="group flex items-center gap-4 rounded-2xl border border-ink/5 bg-white/80 p-4 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-lg hover:shadow-brand/10">
         <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-light text-brand transition group-hover:bg-brand group-hover:text-white"><Icon name={ic} size={20} /></span>
-        <span class="min-w-0"><span class="block text-xs font-semibold uppercase tracking-wider text-steel">{label}</span><span class="block break-words font-bold">{val}</span></span>
+        <span class="min-w-0"><span class="block text-xs font-semibold uppercase tracking-wider text-steel">{label}</span><span class="block font-bold wrap-anywhere">{val}</span></span>
         <Icon name="arrow" size={18} class="i-move ml-auto shrink-0 text-steel/50 group-hover:text-brand" />
       </a>
     </li>

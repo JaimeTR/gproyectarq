@@ -14,7 +14,9 @@ export const contacto = {
     ['Lunes a viernes', '9:00 a. m. – 5:00 p. m.'],
     ['Sábados', '9:00 a. m. – 1:00 p. m.'],
   ],
-  brochure: '/brochuregproyectarq.pdf',
+  brochure: '/brochure', // visor online
+  brochurePdf: '/brochuregproyectarq.pdf',
+  brochurePaginas: 39,
 };
 
 export const waLink = (texto = contacto.whatsappTexto) =>

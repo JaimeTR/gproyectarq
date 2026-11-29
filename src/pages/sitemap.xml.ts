@@ -4,7 +4,7 @@ import { servicios, proyectos } from '../data/site';
 
 export const GET: APIRoute = ({ site }) => {
   const rutas = [
-    '/', '/nosotros', '/servicios', '/proyectos', '/fabrica', '/contacto', '/privacidad', '/terminos',
+    '/', '/nosotros', '/servicios', '/proyectos', '/fabrica', '/contacto', '/brochure', '/privacidad', '/terminos',
     ...servicios.map((s) => `/servicios/${s.id}`),
     ...proyectos.map((p) => `/proyectos/${p.slug}`),
   ];
