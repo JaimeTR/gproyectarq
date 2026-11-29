@@ -5,7 +5,7 @@ import PageHero from '../../components/PageHero.astro';
 import SectionTitle from '../../components/SectionTitle.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import ContactForm from '../../components/ContactForm.astro';
-import { servicios, proyectos, proceso, waLink } from '../../data/site';
+import { servicios, proyectos, proceso, waLink, whatsappTemas, categorias } from '../../data/site';
 
 export function getStaticPaths() {
   return servicios.map((s) => ({ params: { id: s.id }, props: { s } }));
@@ -17,7 +17,7 @@ const servIcon = { interiores: 'sofa', identidad: 'badge', muebles: 'hammer' } a
 const destIcon = ['badge', 'users', 'heart', 'shield', 'check', 'factory'] as const;
 const pasoIcon = ['ruler', 'factory', 'hammer', 'check'] as const;
 ---
-<Base title={s.titulo} description={s.resumen} image={s.imagen}>
+<Base title={s.titulo} description={s.resumen} image={s.imagen} waPrimero={whatsappTemas.find((x) => x.t === categorias[s.id])}>
   <PageHero title={s.tituloLargo} eyebrow="Servicio" image={s.imagen} text={s.resumen} crumbs={[{ t: 'Servicios', h: '/servicios' }, { t: s.titulo }]}>
     <div class="mt-9 flex flex-wrap gap-3">
       <a href="#cotizar" data-servicio={s.id} class="btn-primary">Cotizar <Icon name="arrow" size={18} class="i-move" /></a>

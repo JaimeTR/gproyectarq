@@ -102,3 +102,8 @@ textarea.input { @apply h-auto py-3.5; }
 .hero-zoom { animation: hero-zoom 14s ease-out forwards; }
 @keyframes hero-zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .hero-zoom { animation: none; } }
+
+/* Menú de WhatsApp */
+.wa-panel { opacity: 0; transform: translateY(12px) scale(.96); transform-origin: bottom right; transition: opacity .2s ease, transform .2s ease; }
+.wa-panel.is-open { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .wa-panel { transition: none; transform: none; } }

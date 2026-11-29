@@ -20,6 +20,17 @@ export const contacto = {
 export const waLink = (texto = contacto.whatsappTexto) =>
   `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(texto)}`;
 
+// Menú del botón flotante de WhatsApp: mismo número, mensaje distinto por tema.
+export type WaTema = { t: string; d: string; msg: string };
+export const whatsappTemas: WaTema[] = [
+  { t: 'Cotizar un proyecto', d: 'Recibe una primera propuesta', msg: 'Hola GProyectArq, quiero cotizar un proyecto.' },
+  { t: 'Diseño de interiores', d: 'Oficinas, tiendas, clínicas, vivienda', msg: 'Hola GProyectArq, quiero información sobre diseño de interiores.' },
+  { t: 'Identidad corporativa', d: 'Counters, letreros, fachadas', msg: 'Hola GProyectArq, quiero información sobre identidad corporativa para mi local.' },
+  { t: 'Muebles a medida', d: 'Piezas únicas o en serie', msg: 'Hola GProyectArq, quiero cotizar muebles a medida.' },
+  { t: 'Visitar la fábrica', d: 'Agenda una visita en Chorrillos', msg: 'Hola GProyectArq, quisiera agendar una visita a su fábrica en Chorrillos.' },
+  { t: 'Otra consulta', d: 'Escríbenos lo que necesites', msg: 'Hola GProyectArq, tengo una consulta.' },
+];
+
 export const redes = [
   { nombre: 'Facebook', url: 'https://www.facebook.com/people/Gproyectarq/100043685478976/' },
   { nombre: 'Instagram', url: 'https://www.instagram.com/gproyect_arq/' },

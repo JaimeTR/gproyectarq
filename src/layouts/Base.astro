@@ -3,9 +3,11 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
-import { waLink } from '../data/site';
-interface Props { title?: string; description?: string; image?: string; cta?: boolean }
+import { waLink, whatsappTemas, type WaTema } from '../data/site';
+// waPrimero: tema que va primero en el menú de WhatsApp (p. ej. el servicio o proyecto de la página).
+interface Props { title?: string; description?: string; image?: string; cta?: boolean; waPrimero?: WaTema }
 const {
+  waPrimero,
   title: t,
   description = 'Diseñamos, fabricamos e instalamos mobiliario comercial, corporativo y residencial. Fábrica propia en Chorrillos, Lima. Más de 10 años de experiencia.',
   image = '/assets/images/Proyectos/proyecto%207.JPG',
@@ -13,6 +15,7 @@ const {
 } = Astro.props;
 const title = t ? `${t} | GProyectArq` : 'GProyectArq | Diseño de interiores, identidad corporativa y muebles a medida en Lima';
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const temas = waPrimero ? [waPrimero, ...whatsappTemas.filter((x) => x.t !== waPrimero.t)] : whatsappTemas;
 ---
 <!doctype html>
 <html lang="es">
@@ -47,9 +50,31 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <main><slot /></main>
     <Footer cta={cta} />
 
-    <a href={waLink()} target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" class="i-pulse fixed bottom-5 right-5 z-40 grid size-14 place-items-center rounded-full bg-[#25d366] text-white shadow-lg shadow-black/20 transition duration-300 hover:rotate-6 hover:scale-110">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
-    </a>
+    <!-- WhatsApp: menú de temas con mensaje listo (mismo número) -->
+    <div id="wa-menu" class="wa-panel fixed bottom-24 right-5 z-50 w-80 max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-3xl bg-white text-ink shadow-2xl shadow-black/25" role="dialog" aria-label="Escríbenos por WhatsApp" hidden data-wa-panel>
+      <div class="flex items-start justify-between gap-3 bg-[#25d366] px-5 py-4 text-white">
+        <div>
+          <p class="font-extrabold">¿En qué te ayudamos?</p>
+          <p class="text-sm text-white/90">Respondemos de lunes a sábado</p>
+        </div>
+        <button class="grid size-9 shrink-0 place-items-center rounded-full transition hover:bg-white/20" aria-label="Cerrar" data-wa-close><Icon name="close" size={18} /></button>
+      </div>
+      <ul class="max-h-[60vh] divide-y divide-ink/5 overflow-y-auto py-1">
+        {temas.map((x) => (
+          <li>
+            <a href={waLink(x.msg)} target="_blank" rel="noopener" class="group flex items-center gap-3 px-5 py-3 transition hover:bg-mist focus-visible:bg-mist focus-visible:outline-none" data-wa-link>
+              <span class="grid size-9 shrink-0 place-items-center rounded-full bg-[#25d366]/12 text-[#128c4a]"><Icon name="message" size={16} /></span>
+              <span class="min-w-0 flex-1"><span class="block font-bold">{x.t}</span><span class="block text-sm text-steel">{x.d}</span></span>
+              <Icon name="arrow" size={16} class="i-move text-steel/50 group-hover:text-[#128c4a]" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <button aria-label="Escríbenos por WhatsApp" aria-expanded="false" aria-controls="wa-menu" class="i-pulse fixed bottom-5 right-5 z-50 grid size-14 place-items-center rounded-full bg-[#25d366] text-white shadow-lg shadow-black/20 transition duration-300 hover:rotate-6 hover:scale-110" data-wa-btn>
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-wa-ico><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+      <span hidden data-wa-x><Icon name="close" size={26} /></span>
+    </button>
 
     <!-- Visor de imágenes: cualquier elemento con data-zoom abre la imagen -->
     <dialog class="m-auto max-h-[92vh] max-w-5xl overflow-hidden rounded-3xl bg-ink p-0 text-white backdrop:bg-ink/85 backdrop:backdrop-blur-sm" data-lightbox>
@@ -70,6 +95,22 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       addEventListener('scroll', onScroll, { passive: true }); onScroll();
       const btn = $('[data-menu-btn]')!; const menu = $('[data-menu]')!;
       btn.addEventListener('click', () => { const open = menu.classList.toggle('hidden') === false; btn.setAttribute('aria-expanded', String(open)); header.classList.toggle('bg-ink', open); });
+
+      // Menú de WhatsApp
+      const waBtn = $('[data-wa-btn]')!; const waPanel = $('[data-wa-panel]')!;
+      const waSet = (open: boolean) => {
+        waBtn.setAttribute('aria-expanded', String(open));
+        $('[data-wa-ico]', waBtn)!.toggleAttribute('hidden', open); $('[data-wa-x]', waBtn)!.toggleAttribute('hidden', !open);
+        waBtn.classList.toggle('i-pulse', !open);
+        if (open) { waPanel.hidden = false; requestAnimationFrame(() => waPanel.classList.add('is-open')); $('[data-wa-link]', waPanel)!.focus(); }
+        else { waPanel.classList.remove('is-open'); setTimeout(() => { if (!waPanel.classList.contains('is-open')) waPanel.hidden = true; }, 200); }
+      };
+      const waOpen = () => waBtn.getAttribute('aria-expanded') === 'true';
+      waBtn.addEventListener('click', () => waSet(!waOpen()));
+      $('[data-wa-close]', waPanel)!.addEventListener('click', () => { waSet(false); waBtn.focus(); });
+      $$('[data-wa-link]', waPanel).forEach((a) => a.addEventListener('click', () => waSet(false)));
+      addEventListener('keydown', (e) => { if (e.key === 'Escape' && waOpen()) { waSet(false); waBtn.focus(); } });
+      addEventListener('click', (e) => { if (waOpen() && !waPanel.contains(e.target as Node) && !waBtn.contains(e.target as Node)) waSet(false); });
 
       // Animaciones de entrada y salida
       const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-in', e.isIntersecting)), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });

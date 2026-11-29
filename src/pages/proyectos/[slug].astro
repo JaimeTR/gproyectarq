@@ -24,7 +24,8 @@ const ficha = [
   ...(p.anio ? [['clock', 'Año', p.anio]] : []),
 ] as [('building' | 'badge' | 'users' | 'pin' | 'ruler' | 'clock'), string, string][];
 ---
-<Base title={`${p.cliente}: ${p.trabajo}`} description={p.resumen} image={p.imagen}>
+<Base title={`${p.cliente}: ${p.trabajo}`} description={p.resumen} image={p.imagen}
+  waPrimero={{ t: 'Algo como este proyecto', d: `${p.cliente} · ${p.trabajo}`, msg: `Hola GProyectArq, vi el proyecto ${p.cliente} (${p.trabajo}) en su web y quiero algo similar.` }}>
   <PageHero title={p.trabajo} eyebrow={p.cliente} image={p.imagen} text={p.resumen} crumbs={[{ t: 'Proyectos', h: '/proyectos' }, { t: p.cliente }]}>
     <div class="mt-8 flex flex-wrap gap-2">
       <a href={`/proyectos?cat=${p.cat}`} class="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-wider backdrop-blur transition hover:bg-brand">{categorias[p.cat]}</a>
