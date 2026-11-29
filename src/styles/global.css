@@ -51,6 +51,9 @@ h1, h2, h3 { text-wrap: balance; }
 .reveal[data-anim='left'] { transform: translateX(-48px); }
 .reveal[data-anim='right'] { transform: translateX(48px); }
 .reveal[data-anim='zoom'] { transform: scale(.92); }
+/* En pantallas angostas las entradas laterales empujaban el ancho de la página: entran desde abajo */
+@media (max-width: 1023px) { .reveal[data-anim='left'], .reveal[data-anim='right'] { transform: translateY(40px); } }
+html, body { overflow-x: clip; }
 .reveal.is-in { opacity: 1; transform: none; }
 
 /* Hero: entrada escalonada */
