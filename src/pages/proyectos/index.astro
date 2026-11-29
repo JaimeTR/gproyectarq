@@ -4,7 +4,7 @@ import Icon from '../../components/Icon.astro';
 import PageHero from '../../components/PageHero.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { proyectos, categorias, clientes, contacto } from '../../data/site';
-const btn = 'rounded-full border border-ink/15 bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-wide transition hover:border-brand hover:text-brand aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white';
+const btn = 'rounded-full border border-ink/15 bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-wide transition duration-300 hover:-translate-y-0.5 hover:border-brand hover:text-brand hover:shadow-md hover:shadow-brand/20 active:scale-95 aria-pressed:hover:text-white aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white';
 ---
 <Base title="Proyectos" description="Proyectos culminados de diseño de interiores, identidad corporativa y muebles a medida para SANNA, Crisol, Plaza San Miguel, JNE y más.">
   <PageHero title="Proyectos culminados" eyebrow="Portafolio" image={proyectos[2].imagen} crumbs={[{ t: 'Proyectos' }]}
@@ -28,7 +28,7 @@ const btn = 'rounded-full border border-ink/15 bg-white px-5 py-2.5 text-xs font
       <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-grid>
         {proyectos.map((p, i) => <ProjectCard p={p} delay={(i % 3) * 80} />)}
       </div>
-      <div class="reveal mt-16 flex flex-wrap items-center justify-between gap-6 rounded-[2rem] border border-ink/5 bg-white/80 p-8 backdrop-blur">
+      <div class="reveal mt-16 flex flex-wrap items-center justify-between gap-6 rounded-[2rem] border border-ink/5 bg-white/80 p-8 backdrop-blur hover:-translate-y-1 hover:border-brand/30 hover:shadow-xl hover:shadow-brand/10">
         <div>
           <p class="text-xl font-extrabold uppercase">¿Quieres ver más trabajos?</p>
           <p class="mt-1 text-steel">Revisa nuestro brochure con el portafolio completo.</p>

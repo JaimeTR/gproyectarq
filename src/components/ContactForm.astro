@@ -5,7 +5,7 @@ import { contacto, servicios } from '../data/site';
 interface Props { servicio?: string; class?: string }
 const { servicio, class: cls = '' } = Astro.props;
 ---
-<form class:list={['reveal relative rounded-[2rem] border border-white bg-white/90 p-6 shadow-2xl shadow-brand/10 backdrop-blur sm:p-10', cls]} data-anim="right" data-form data-wa={contacto.whatsapp} novalidate>
+<form class:list={['reveal relative rounded-[2rem] border border-white bg-white/90 p-6 shadow-2xl shadow-brand/10 backdrop-blur hover:shadow-brand/25 sm:p-10', cls]} data-anim="right" data-form data-wa={contacto.whatsapp} novalidate>
   <div data-form-body>
     <p class="text-xs font-bold uppercase tracking-[.2em] text-brand">Solicitud de cotización</p>
     <p class="mt-1 text-2xl font-extrabold uppercase tracking-tight">Hablemos de tu espacio</p>

@@ -71,7 +71,7 @@ const destacados = proyectos.slice(0, 5);
       </div>
       <div class="grid gap-4 sm:grid-cols-2">
         {pilares.map((p, i) => (
-          <div class="reveal group rounded-3xl border border-ink/5 bg-white/80 p-7 shadow-sm backdrop-blur transition duration-300 hover:-translate-y-1.5 hover:border-brand/30 hover:shadow-xl hover:shadow-brand/10" data-anim="zoom" style={`transition-delay:${i * 90}ms`}>
+          <div class="reveal group rounded-3xl border border-ink/5 bg-white/80 p-7 shadow-sm backdrop-blur transition duration-300 hover:-translate-y-1.5 hover:border-brand/30 hover:shadow-xl hover:shadow-brand/10" data-anim="zoom" style={`--d:${i * 90}ms`}>
             <div class="mb-5 grid size-12 place-items-center rounded-2xl bg-brand-light text-brand transition duration-300 group-hover:rotate-6 group-hover:bg-brand group-hover:text-white">
               <Icon name={pilarIcon[i]} size={22} />
             </div>
@@ -93,7 +93,7 @@ const destacados = proyectos.slice(0, 5);
       </div>
       <div class="mt-14 grid gap-6 md:grid-cols-3">
         {servicios.map((s, i) => (
-          <a href={`/servicios/${s.id}`} class="reveal group flex flex-col overflow-hidden rounded-3xl border border-white/5 bg-graphite transition duration-500 hover:-translate-y-2 hover:border-brand/40 hover:shadow-2xl hover:shadow-brand/20" style={`transition-delay:${i * 100}ms`}>
+          <a href={`/servicios/${s.id}`} class="reveal group flex flex-col overflow-hidden rounded-3xl border border-white/5 bg-graphite transition duration-500 hover:-translate-y-2 hover:border-brand/40 hover:shadow-2xl hover:shadow-brand/20" style={`--d:${i * 100}ms`}>
             <div class="relative aspect-[4/3] overflow-hidden">
               <img src={s.imagen} alt={s.titulo} loading="lazy" class="size-full object-cover transition duration-700 group-hover:scale-110" />
               <span class="absolute inset-0 bg-brand/0 transition duration-500 group-hover:bg-brand/25"></span>
@@ -124,7 +124,7 @@ const destacados = proyectos.slice(0, 5);
       <h2 class="h2 reveal max-w-2xl">Del diseño a la instalación, sin intermediarios</h2>
       <ol class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {proceso.map((p, i) => (
-          <li class="reveal group rounded-3xl border border-white/15 bg-white/5 p-6 backdrop-blur transition duration-300 hover:-translate-y-1.5 hover:bg-white/10" style={`transition-delay:${i * 90}ms`}>
+          <li class="reveal group rounded-3xl border border-white/15 bg-white/5 p-6 backdrop-blur transition duration-300 hover:-translate-y-1.5 hover:bg-white/10" style={`--d:${i * 90}ms`}>
             <div class="flex items-center justify-between">
               <span class="grid size-12 place-items-center rounded-2xl bg-white text-brand transition duration-300 group-hover:scale-110"><Icon name={pasoIcon[i]} size={22} /></span>
               <span class="text-4xl font-extrabold text-white/20">0{i + 1}</span>
@@ -165,7 +165,7 @@ const destacados = proyectos.slice(0, 5);
         </p>
         <ul class="mt-8 grid gap-3 sm:grid-cols-2">
           {['Producción en serie', 'Piezas a medida', 'Control de calidad', 'Precios de fábrica'].map((t) => (
-            <li class="flex items-center gap-3 font-semibold"><span class="grid size-7 place-items-center rounded-full bg-brand"><Icon name="check" size={14} stroke={3} /></span>{t}</li>
+            <li class="flex items-center gap-3 font-semibold transition duration-300 hover:translate-x-1.5"><span class="grid size-7 place-items-center rounded-full bg-brand"><Icon name="check" size={14} stroke={3} /></span>{t}</li>
           ))}
         </ul>
         <a href="/fabrica" class="btn-ghost mt-10">La fábrica <Icon name="arrow" size={18} class="i-move" /></a>

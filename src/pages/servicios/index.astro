@@ -31,7 +31,7 @@ const pasoIcon = ['ruler', 'factory', 'hammer', 'check'] as const;
           <p class="mt-6 text-lg text-steel">{s.intro[0]}</p>
           <ul class="mt-7 grid gap-3 sm:grid-cols-2">
             {s.destacados.map((d) => (
-              <li class="flex items-center gap-3 font-semibold"><span class="grid size-6 shrink-0 place-items-center rounded-full bg-brand-light text-brand"><Icon name="check" size={13} stroke={3} /></span>{d.t}</li>
+              <li class="flex items-center gap-3 font-semibold transition duration-300 hover:translate-x-1.5"><span class="grid size-6 shrink-0 place-items-center rounded-full bg-brand-light text-brand"><Icon name="check" size={13} stroke={3} /></span>{d.t}</li>
             ))}
           </ul>
           <div class="mt-9 flex flex-wrap gap-3">
@@ -50,7 +50,7 @@ const pasoIcon = ['ruler', 'factory', 'hammer', 'check'] as const;
       <SectionTitle eyebrow="Cómo trabajamos" title="Un solo equipo de principio a fin" light />
       <ol class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {proceso.map((p, i) => (
-          <li class="reveal group rounded-3xl border border-white/10 bg-graphite/80 p-6 transition duration-300 hover:-translate-y-1.5 hover:border-brand/40" style={`transition-delay:${i * 90}ms`}>
+          <li class="reveal group rounded-3xl border border-white/10 bg-graphite/80 p-6 transition duration-300 hover:-translate-y-1.5 hover:border-brand/40" style={`--d:${i * 90}ms`}>
             <div class="flex items-center justify-between">
               <span class="grid size-12 place-items-center rounded-2xl bg-brand text-white transition duration-300 group-hover:scale-110"><Icon name={pasoIcon[i]} size={22} /></span>
               <span class="text-4xl font-extrabold text-white/15">0{i + 1}</span>
@@ -72,7 +72,7 @@ const pasoIcon = ['ruler', 'factory', 'hammer', 'check'] as const;
       </div>
       <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {valores.map((v, i) => (
-          <div class="reveal group rounded-3xl border border-ink/5 bg-white/80 p-7 shadow-sm backdrop-blur transition duration-300 hover:-translate-y-1.5 hover:border-brand/30 hover:shadow-xl hover:shadow-brand/10" data-anim="zoom" style={`transition-delay:${i * 90}ms`}>
+          <div class="reveal group rounded-3xl border border-ink/5 bg-white/80 p-7 shadow-sm backdrop-blur transition duration-300 hover:-translate-y-1.5 hover:border-brand/30 hover:shadow-xl hover:shadow-brand/10" data-anim="zoom" style={`--d:${i * 90}ms`}>
             <span class="grid size-12 place-items-center rounded-2xl bg-brand-light text-brand transition group-hover:rotate-6 group-hover:bg-brand group-hover:text-white"><Icon name={valorIcon[i]} size={22} /></span>
             <h3 class="mt-5 text-lg font-bold">{v.titulo}</h3>
             <p class="mt-2 text-steel">{v.texto}</p>

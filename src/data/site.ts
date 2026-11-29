@@ -23,14 +23,14 @@ export const waLink = (texto = contacto.whatsappTexto) =>
   `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(texto)}`;
 
 // Menú del botón flotante de WhatsApp: mismo número, mensaje distinto por tema.
-export type WaTema = { t: string; d: string; msg: string };
+export type WaTema = { t: string; d: string; msg: string; ic?: 'send' | 'sofa' | 'badge' | 'hammer' | 'factory' | 'message' };
 export const whatsappTemas: WaTema[] = [
-  { t: 'Cotizar un proyecto', d: 'Recibe una primera propuesta', msg: 'Hola GProyectArq, quiero cotizar un proyecto.' },
-  { t: 'Diseño de interiores', d: 'Oficinas, tiendas, clínicas, vivienda', msg: 'Hola GProyectArq, quiero información sobre diseño de interiores.' },
-  { t: 'Identidad corporativa', d: 'Counters, letreros, fachadas', msg: 'Hola GProyectArq, quiero información sobre identidad corporativa para mi local.' },
-  { t: 'Muebles a medida', d: 'Piezas únicas o en serie', msg: 'Hola GProyectArq, quiero cotizar muebles a medida.' },
-  { t: 'Visitar la fábrica', d: 'Agenda una visita en Chorrillos', msg: 'Hola GProyectArq, quisiera agendar una visita a su fábrica en Chorrillos.' },
-  { t: 'Otra consulta', d: 'Escríbenos lo que necesites', msg: 'Hola GProyectArq, tengo una consulta.' },
+  { ic: 'send', t: 'Cotizar un proyecto', d: 'Recibe una primera propuesta', msg: 'Hola GProyectArq, quiero cotizar un proyecto.' },
+  { ic: 'sofa', t: 'Diseño de interiores', d: 'Oficinas, tiendas, clínicas, vivienda', msg: 'Hola GProyectArq, quiero información sobre diseño de interiores.' },
+  { ic: 'badge', t: 'Identidad corporativa', d: 'Counters, letreros, fachadas', msg: 'Hola GProyectArq, quiero información sobre identidad corporativa para mi local.' },
+  { ic: 'hammer', t: 'Muebles a medida', d: 'Piezas únicas o en serie', msg: 'Hola GProyectArq, quiero cotizar muebles a medida.' },
+  { ic: 'factory', t: 'Visitar la fábrica', d: 'Agenda una visita en Chorrillos', msg: 'Hola GProyectArq, quisiera agendar una visita a su fábrica en Chorrillos.' },
+  { ic: 'message', t: 'Otra consulta', d: 'Escríbenos lo que necesites', msg: 'Hola GProyectArq, tengo una consulta.' },
 ];
 
 export const redes = [

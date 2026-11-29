@@ -35,13 +35,13 @@ const pasoIcon = ['ruler', 'factory', 'hammer', 'check'] as const;
         <img src={s.portada} alt={s.titulo} loading="lazy" class="mt-10 aspect-[16/9] w-full rounded-[2rem] object-cover shadow-xl shadow-ink/10" />
       </div>
       <aside class="reveal lg:pt-14" data-anim="right">
-        <div class="sticky top-28 rounded-[2rem] bg-ink p-8 text-white">
+        <div class="lift sticky top-28 rounded-[2rem] bg-ink p-8 text-white">
           <div class="grid-white pointer-events-none absolute inset-0 rounded-[2rem]"></div>
           <div class="relative">
             <span class="grid size-14 place-items-center rounded-2xl bg-brand"><Icon name={servIcon[s.id]} size={26} /></span>
             <p class="mt-6 text-xl font-extrabold uppercase">Qué incluye</p>
             <ul class="mt-5 space-y-3.5">
-              {s.incluye.map((x) => <li class="flex items-center gap-3 text-white/85"><span class="grid size-6 shrink-0 place-items-center rounded-full bg-brand/25 text-brand-light"><Icon name="check" size={13} stroke={3} /></span>{x}</li>)}
+              {s.incluye.map((x) => <li class="flex items-center gap-3 text-white/85 transition duration-300 hover:translate-x-1.5 hover:text-white"><span class="grid size-6 shrink-0 place-items-center rounded-full bg-brand/25 text-brand-light"><Icon name="check" size={13} stroke={3} /></span>{x}</li>)}
             </ul>
             <a href="#cotizar" data-servicio={s.id} class="btn-primary mt-8 w-full">Cotizar <Icon name="arrow" size={18} class="i-move" /></a>
           </div>
@@ -57,7 +57,7 @@ const pasoIcon = ['ruler', 'factory', 'hammer', 'check'] as const;
       <SectionTitle title="Aspectos destacados" light />
       <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {s.destacados.map((d, i) => (
-          <div class="reveal group rounded-3xl border border-white/15 bg-white/5 p-7 backdrop-blur transition duration-300 hover:-translate-y-1.5 hover:bg-white/10" data-anim="zoom" style={`transition-delay:${i * 70}ms`}>
+          <div class="reveal group rounded-3xl border border-white/15 bg-white/5 p-7 backdrop-blur transition duration-300 hover:-translate-y-1.5 hover:bg-white/10" data-anim="zoom" style={`--d:${i * 70}ms`}>
             <span class="grid size-12 place-items-center rounded-2xl bg-white text-brand transition group-hover:rotate-6"><Icon name={destIcon[i % destIcon.length]} size={22} /></span>
             <h3 class="mt-5 text-lg font-extrabold uppercase">{d.t}</h3>
             <p class="mt-2 text-white/85">{d.d}</p>
@@ -73,9 +73,9 @@ const pasoIcon = ['ruler', 'factory', 'hammer', 'check'] as const;
       <SectionTitle eyebrow="Proceso" title="Así trabajamos tu proyecto" />
       <ol class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {proceso.map((p, i) => (
-          <li class="reveal relative rounded-3xl border border-ink/5 bg-white/80 p-6 shadow-sm backdrop-blur" style={`transition-delay:${i * 90}ms`}>
+          <li class="reveal group relative rounded-3xl border border-ink/5 bg-white/80 p-6 shadow-sm backdrop-blur hover:-translate-y-1.5 hover:border-brand/30 hover:shadow-xl hover:shadow-brand/10" style={`--d:${i * 90}ms`}>
             <div class="flex items-center justify-between">
-              <span class="grid size-12 place-items-center rounded-2xl bg-brand-light text-brand"><Icon name={pasoIcon[i]} size={22} /></span>
+              <span class="grid size-12 place-items-center rounded-2xl bg-brand-light text-brand transition duration-300 group-hover:rotate-6 group-hover:bg-brand group-hover:text-white"><Icon name={pasoIcon[i]} size={22} /></span>
               <span class="text-4xl font-extrabold text-brand/15">0{i + 1}</span>
             </div>
             <h3 class="mt-5 text-lg font-extrabold uppercase">{p.paso}</h3>

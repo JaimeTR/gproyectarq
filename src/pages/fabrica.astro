@@ -35,7 +35,7 @@ const muebles = proyectos.filter((p) => p.cat === 'muebles').concat(proyectos.fi
       </div>
       <div class="reveal relative" data-anim="right">
         <img src={servicios[2].portada} alt="Carpintero trabajando en la fábrica" loading="lazy" class="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-2xl shadow-ink/15" />
-        <div class="absolute -bottom-6 -left-2 rounded-3xl bg-brand p-6 text-white shadow-xl shadow-brand/30 sm:-left-6">
+        <div class="lift absolute -bottom-6 -left-2 rounded-3xl bg-brand p-6 text-white shadow-xl shadow-brand/30 sm:-left-6">
           <p class="text-xs font-bold uppercase tracking-wider text-white/80">Ubicación</p>
           <p class="text-xl font-extrabold uppercase">Chorrillos, Lima</p>
         </div>
@@ -49,7 +49,7 @@ const muebles = proyectos.filter((p) => p.cat === 'muebles').concat(proyectos.fi
       <SectionTitle eyebrow="Ventajas" title="Lo que gana tu proyecto" light />
       <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {ventajas.map((v, i) => (
-          <div class="reveal group rounded-3xl border border-white/10 bg-graphite/80 p-7 transition duration-300 hover:-translate-y-1.5 hover:border-brand/40" data-anim="zoom" style={`transition-delay:${i * 70}ms`}>
+          <div class="reveal group rounded-3xl border border-white/10 bg-graphite/80 p-7 transition duration-300 hover:-translate-y-1.5 hover:border-brand/40" data-anim="zoom" style={`--d:${i * 70}ms`}>
             <span class="grid size-12 place-items-center rounded-2xl bg-brand transition group-hover:rotate-6"><Icon name={v.ic} size={22} /></span>
             <h3 class="mt-5 text-lg font-extrabold uppercase">{v.t}</h3>
             <p class="mt-2 text-white/75">{v.d}</p>
@@ -65,7 +65,7 @@ const muebles = proyectos.filter((p) => p.cat === 'muebles').concat(proyectos.fi
       <SectionTitle title="Nuestro proceso de producción" light />
       <ol class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {proceso.map((p, i) => (
-          <li class="reveal group rounded-3xl border border-white/15 bg-white/5 p-6 backdrop-blur transition duration-300 hover:-translate-y-1.5 hover:bg-white/10" style={`transition-delay:${i * 90}ms`}>
+          <li class="reveal group rounded-3xl border border-white/15 bg-white/5 p-6 backdrop-blur transition duration-300 hover:-translate-y-1.5 hover:bg-white/10" style={`--d:${i * 90}ms`}>
             <div class="flex items-center justify-between">
               <span class="grid size-12 place-items-center rounded-2xl bg-white text-brand transition duration-300 group-hover:scale-110"><Icon name={pasoIcon[i]} size={22} /></span>
               <span class="text-4xl font-extrabold text-white/20">0{i + 1}</span>

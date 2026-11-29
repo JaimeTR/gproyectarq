@@ -16,7 +16,7 @@ const valorIcon = ['badge', 'factory', 'heart', 'check'] as const;
     <div class="container-x grid items-center gap-14 lg:grid-cols-2">
       <div class="reveal relative" data-anim="left">
         <img src={nosotrosImg} alt="Equipo de GProyectArq" loading="lazy" class="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-2xl shadow-ink/15" />
-        <div class="absolute -bottom-6 -right-2 rounded-3xl bg-brand p-6 text-white shadow-xl shadow-brand/30 sm:-right-6">
+        <div class="lift absolute -bottom-6 -right-2 rounded-3xl bg-brand p-6 text-white shadow-xl shadow-brand/30 sm:-right-6">
           <p class="text-4xl font-extrabold">+10</p>
           <p class="text-xs font-bold uppercase tracking-wider text-white/80">años de trabajo</p>
         </div>
@@ -39,8 +39,8 @@ const valorIcon = ['badge', 'factory', 'heart', 'check'] as const;
       <ol class="relative mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         <span class="absolute left-0 right-0 top-6 hidden h-px bg-white/15 lg:block"></span>
         {historia.map((h, i) => (
-          <li class="reveal relative" style={`transition-delay:${i * 110}ms`}>
-            <span class="relative grid size-12 place-items-center rounded-full bg-brand text-sm font-extrabold ring-8 ring-ink">{i + 1}</span>
+          <li class="reveal group relative" style={`--d:${i * 110}ms`}>
+            <span class="relative grid size-12 place-items-center rounded-full bg-brand text-sm font-extrabold ring-8 ring-ink transition duration-300 group-hover:scale-125 group-hover:bg-white group-hover:text-brand">{i + 1}</span>
             <p class="mt-6 text-xs font-bold uppercase tracking-[.2em] text-brand-light">{h.anio}</p>
             <h3 class="mt-2 text-xl font-extrabold uppercase">{h.titulo}</h3>
             <p class="mt-2 text-white/70">{h.texto}</p>
@@ -56,7 +56,7 @@ const valorIcon = ['badge', 'factory', 'heart', 'check'] as const;
       <SectionTitle eyebrow="Nuestro equipo" title="Profesionales que hacen realidad tu proyecto" text="Confía en un equipo de expertos que lleva tu proyecto al siguiente nivel." center />
       <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {equipo.map((p, i) => (
-          <article class="reveal group overflow-hidden rounded-3xl border border-ink/5 bg-white shadow-sm transition duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-brand/15" data-anim="zoom" style={`transition-delay:${i * 90}ms`}>
+          <article class="reveal group overflow-hidden rounded-3xl border border-ink/5 bg-white shadow-sm transition duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-brand/15" data-anim="zoom" style={`--d:${i * 90}ms`}>
             <div class="relative aspect-square overflow-hidden">
               <img src={p.foto} alt={p.rol} loading="lazy" class="size-full object-cover grayscale-[.3] transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
               <span class="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-brand transition duration-500 group-hover:scale-x-100"></span>
@@ -80,13 +80,13 @@ const valorIcon = ['badge', 'factory', 'heart', 'check'] as const;
         <h2 class="h2 mt-4">Lo que nos define</h2>
         <ul class="mt-8 space-y-4">
           {pilares.map((p, i) => (
-            <li class="flex gap-4"><span class="grid size-11 shrink-0 place-items-center rounded-xl bg-white text-brand"><Icon name={pilarIcon[i]} size={20} /></span><span><span class="block font-bold uppercase">{p.titulo}</span><span class="text-white/80">{p.texto}</span></span></li>
+            <li class="flex gap-4 transition duration-300 hover:translate-x-1.5"><span class="grid size-11 shrink-0 place-items-center rounded-xl bg-white text-brand"><Icon name={pilarIcon[i]} size={20} /></span><span><span class="block font-bold uppercase">{p.titulo}</span><span class="text-white/80">{p.texto}</span></span></li>
           ))}
         </ul>
       </div>
       <div class="grid gap-4 sm:grid-cols-2">
         {valores.map((v, i) => (
-          <div class="reveal group rounded-3xl border border-white/15 bg-white/5 p-7 backdrop-blur transition duration-300 hover:-translate-y-1.5 hover:bg-white/10" data-anim="zoom" style={`transition-delay:${i * 90}ms`}>
+          <div class="reveal group rounded-3xl border border-white/15 bg-white/5 p-7 backdrop-blur transition duration-300 hover:-translate-y-1.5 hover:bg-white/10" data-anim="zoom" style={`--d:${i * 90}ms`}>
             <span class="grid size-12 place-items-center rounded-2xl bg-white/10 transition group-hover:rotate-6 group-hover:bg-white group-hover:text-brand"><Icon name={valorIcon[i]} size={22} /></span>
             <h3 class="mt-5 text-lg font-extrabold uppercase">{v.titulo}</h3>
             <p class="mt-2 text-white/80">{v.texto}</p>
@@ -102,7 +102,7 @@ const valorIcon = ['badge', 'factory', 'heart', 'check'] as const;
       <SectionTitle eyebrow="Clientes" title="Marcas que confían en nosotros" center />
       <div class="mt-12 grid grid-cols-3 gap-4 sm:grid-cols-4 lg:grid-cols-6">
         {clientes.map((c, i) => (
-          <div class="reveal grid aspect-[3/2] place-items-center rounded-2xl border border-ink/5 bg-white p-4 transition duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-lg hover:shadow-brand/10" data-anim="zoom" style={`transition-delay:${(i % 6) * 50}ms`}>
+          <div class="reveal grid aspect-[3/2] place-items-center rounded-2xl border border-ink/5 bg-white p-4 transition duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-lg hover:shadow-brand/10" data-anim="zoom" style={`--d:${(i % 6) * 50}ms`}>
             <img src={c} alt={`Cliente ${i + 1}`} loading="lazy" class="max-h-12 w-auto object-contain opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0" />
           </div>
         ))}
