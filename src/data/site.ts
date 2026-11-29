@@ -111,109 +111,290 @@ export const categorias: Record<Categoria, string> = {
 };
 
 // Proyectos: cada uno genera su página en /proyectos/<slug>.
-// Textos de referencia: revisarlos con el cliente (año, alcance exacto, ubicación).
+// Datos (año, superficie, ubicación) tomados del brochure. El primero es la tarjeta grande del inicio (foto horizontal).
 export type Proyecto = {
   slug: string; cliente: string; trabajo: string; cat: Categoria; imagen: string;
   galeria: { src: string; alt: string }[]; resumen: string; descripcion: string[];
-  sector: string; ubicacion: string; alcance: string[]; anio?: string;
+  sector: string; ubicacion: string; alcance: string[]; anio?: string; superficie?: string;
 };
+// Fotos sacadas del brochure (versionadas en public/img/proyectos/<slug>/).
+const foto = (slug: string, n: number) => `/img/proyectos/${slug}/${n}.jpg`;
+const galeria = (slug: string, alts: string[]) => alts.map((alt, i) => ({ src: foto(slug, i + 1), alt }));
+
 export const proyectos: Proyecto[] = [
   {
-    slug: 'sanna-counters', cliente: 'SANNA', trabajo: 'Counters de ingreso e informes', cat: 'identidad', sector: 'Salud', ubicacion: 'Lima',
+    slug: 'sanna-counters', cliente: 'SANNA', trabajo: 'Counters de atención e informes', cat: 'identidad', sector: 'Salud', ubicacion: 'Clínica San Borja, Lima', anio: '2017 – 2023',
     imagen: img('assets/images/galeriaproyectos/sanna ingreso.JPG'),
     galeria: [
       { src: img('assets/images/galeriaproyectos/sanna ingreso.JPG'), alt: 'Counter de ingreso SANNA con logo iluminado' },
       { src: img('assets/images/galeriaproyectos/sanna counter de informes.jpg'), alt: 'Counter de informes SANNA' },
+      ...galeria('sanna-counters', [
+        'Counter de atención curvo con luz lineal en el ingreso de la clínica SANNA San Borja',
+        'Counter de informes con logo SANNA sobre revestimiento de madera',
+        'Detalle del counter de informes SANNA con letras corpóreas verdes',
+        'Counter SANNA de la zona de ginecología terminado',
+        'Equipo instalando el counter de la zona de ginecología',
+        'Montaje del counter SANNA en sede',
+        'Logo SANNA tallado en el frente del counter',
+      ]),
     ],
-    resumen: 'Counters con identidad de marca para la red de clínicas SANNA.',
+    resumen: 'Counters de atención, informes y ginecología con la identidad de la clínica SANNA San Borja.',
     descripcion: [
-      'Diseñamos y fabricamos los counters de ingreso e informes siguiendo la identidad de SANNA: superficies blancas, formas curvas, logo corpóreo y luz lineal que guía al paciente.',
-      'Las piezas se produjeron en nuestra fábrica y se instalaron en sede, cuidando los acabados y la convivencia con la operación de la clínica.',
+      'Fabricamos los counters del área de ingreso de la clínica SANNA San Borja: el counter de informes (2017), el counter de atención (2021) y el counter de la zona de ginecología (2023).',
+      'Todos siguen la identidad de SANNA: superficies blancas, formas curvas, logo corpóreo y luz lineal. Las piezas se produjeron en nuestra fábrica y se instalaron en sede, sin interrumpir la operación de la clínica.',
     ],
     alcance: ['Diseño del mobiliario', 'Fabricación', 'Iluminación integrada', 'Instalación'],
   },
   {
-    slug: 'grupo-mathiesen-oficinas', cliente: 'Grupo Mathiesen', trabajo: 'Oficinas administrativas', cat: 'interiores', sector: 'Corporativo', ubicacion: 'Lima',
-    imagen: img('assets/images/Proyectos/proyecto 1.jpg'),
-    galeria: [
-      { src: img('assets/images/Proyectos/proyecto 1.jpg'), alt: 'Estaciones de trabajo en oficina abierta' },
-      { src: img('assets/images/galeriaproyectos/officinas.jpg'), alt: 'Recepción de oficinas administrativas' },
-    ],
-    resumen: 'Oficinas administrativas con recepción y estaciones de trabajo a medida.',
-    descripcion: [
-      'Proyecto de interiorismo y mobiliario para oficinas administrativas: recepción con marca, zonas de trabajo abiertas y mobiliario fabricado a medida.',
-      'Trabajamos la distribución para aprovechar la luz y ordenar las circulaciones, y fabricamos las estaciones de trabajo en serie para entregar en plazo.',
-    ],
-    alcance: ['Diseño de interiores', 'Estaciones de trabajo', 'Recepción', 'Instalación'],
-  },
-  {
-    slug: 'plaza-san-miguel', cliente: 'Plaza San Miguel', trabajo: 'Zona de descanso y portada', cat: 'interiores', sector: 'Centro comercial', ubicacion: 'San Miguel, Lima',
-    imagen: img('assets/images/galeriaproyectos/zonadescanso.jpeg'),
-    galeria: [
-      { src: img('assets/images/galeriaproyectos/zonadescanso.jpeg'), alt: 'Zona de descanso con jardín vertical en Plaza San Miguel' },
-      { src: img('assets/images/Proyectos/proyecto 5.jpeg'), alt: 'Logo corpóreo en la portada de Plaza San Miguel' },
-    ],
-    resumen: 'Zona de descanso para visitantes y logo corpóreo de portada.',
-    descripcion: [
-      'Diseñamos una zona de descanso para el centro comercial con revestimientos de madera, jardín vertical y mobiliario cómodo para el público.',
-      'También fabricamos e instalamos el logo de portada, un trabajo de identidad corporativa a gran escala.',
-    ],
-    alcance: ['Diseño de interiores', 'Mobiliario', 'Logo corpóreo de portada', 'Instalación'],
-  },
-  {
-    slug: 'crisol-librerias', cliente: 'Crisol', trabajo: 'Mobiliario para librerías', cat: 'muebles', sector: 'Retail', ubicacion: 'Lima y Tacna',
+    slug: 'crisol-librerias', cliente: 'Crisol', trabajo: 'Mobiliario para librerías', cat: 'muebles', sector: 'Retail', ubicacion: 'Lima y Tacna', anio: '2017 – 2023',
     imagen: img('assets/images/Proyectos/proyecto 2.jpg'),
     galeria: [
       { src: img('assets/images/Proyectos/proyecto 2.jpg'), alt: 'Fachada de librería Crisol' },
-      { src: img('assets/images/galeriaproyectos/crisol.jpeg'), alt: 'Estanterías de exhibición en librería Crisol' },
-      { src: img('assets/images/galeriaproyectos/Crisol - Salaverry.jpg'), alt: 'Mobiliario de Crisol Salaverry' },
+      ...galeria('crisol-librerias', [
+        'Crisol Centro Cívico: salón con estanterías perimetrales y mesas de exhibición',
+        'Crisol Centro Cívico: pasillo de estanterías y góndolas',
+        'Crisol Plaza San Miguel: zona de niños con estantería en forma de barco',
+        'Crisol Plaza San Miguel: estantería curva de la zona de niños',
+        'Crisol Plaza Norte: muebles cubo para juguetes y juegos',
+        'Crisol Plaza Norte: mesa de exhibición y estanterías de madera oscura',
+        'Crisol Salaverry: obra en proceso de instalación',
+        'Crisol Salaverry: montaje de estanterías',
+        'Crisol Tacna: estantería tipo árbol en la zona infantil',
+        'Crisol Tacna: estanterías en proceso de instalación',
+        'Crisol Plaza San Miguel (2017): caja y estanterías de la tienda',
+        'Crisol Plaza San Miguel (2017): salón infantil con estanterías de colores',
+        'Módulo Crisol Comic en Centro Cívico durante la instalación',
+        'Módulo Crisol Comic en Centro Cívico',
+      ]),
     ],
-    resumen: 'Estanterías, exhibidores y fachada para tiendas Crisol.',
+    resumen: 'Estanterías, zonas infantiles y módulos para siete proyectos de librerías Crisol.',
     descripcion: [
-      'Fabricamos el mobiliario de exhibición para varias tiendas Crisol: estanterías perimetrales, góndolas y muebles para juguetes y libros, además de la fachada con marca.',
-      'La producción en serie nos permitió replicar el mismo estándar en locales como Salaverry, Plaza Norte y Tacna.',
+      'Fabricamos e instalamos el mobiliario de varias librerías Crisol: Centro Cívico (168 m², 2023), zona de niños de Plaza San Miguel (2023), Plaza Norte (216 m², 2022), Salaverry (263 m², 2021), Tacna (205 m², 2021) y Plaza San Miguel (280 m², 2017), además del módulo Crisol Comic de Centro Cívico (25 m², 2018).',
+      'Estanterías perimetrales, góndolas, muebles para juguetes y zonas infantiles temáticas, producidos en serie para mantener el mismo estándar en cada tienda.',
     ],
-    alcance: ['Estanterías y góndolas', 'Fachada con marca', 'Producción en serie', 'Instalación en tienda'],
+    alcance: ['Estanterías y góndolas', 'Zonas infantiles', 'Módulo comercial', 'Producción en serie', 'Instalación en tienda'],
   },
   {
-    slug: 'fil-lima-2023', cliente: 'FIL Lima 2023', trabajo: 'Stands de feria', cat: 'muebles', sector: 'Ferias y eventos', ubicacion: 'Lima', anio: '2023',
+    slug: 'plaza-san-miguel', cliente: 'Plaza San Miguel', trabajo: 'Zona de descanso y portada', cat: 'interiores', sector: 'Centro comercial', ubicacion: 'San Miguel, Lima', anio: '2023',
+    imagen: img('assets/images/galeriaproyectos/zonadescanso.jpeg'),
+    galeria: [
+      { src: img('assets/images/galeriaproyectos/zonadescanso.jpeg'), alt: 'Zona de descanso con jardín vertical en Plaza San Miguel' },
+      ...galeria('plaza-san-miguel', [
+        'Zona de descanso con pufs, barra de madera y plantas colgantes',
+        'Barra alta con taburetes junto al revestimiento de madera',
+        'Asientos y pufs sobre alfombra morada en la zona de descanso',
+      ]),
+      { src: img('assets/images/Proyectos/proyecto 5.jpeg'), alt: 'Logo corpóreo en la portada de Plaza San Miguel' },
+    ],
+    resumen: 'Mobiliario para la zona de descanso de visitantes y logo corpóreo de portada.',
+    descripcion: [
+      'Fabricamos e instalamos el mobiliario de la zona de descanso del centro comercial: barra con taburetes, pufs, asientos y revestimientos de madera, con plantas colgantes.',
+      'También fabricamos e instalamos el logo de portada, un trabajo de identidad corporativa a gran escala.',
+    ],
+    alcance: ['Mobiliario', 'Revestimientos', 'Logo corpóreo de portada', 'Instalación'],
+  },
+  {
+    slug: 'jne-zona-de-ingreso', cliente: 'JNE', trabajo: 'Zona de ingreso, sede Jr. Cuzco', cat: 'identidad', sector: 'Sector público', ubicacion: 'Jr. Cuzco, Lima', anio: '2023',
+    imagen: img('assets/images/galeriaproyectos/jne.jpg'),
+    galeria: [
+      { src: img('assets/images/galeriaproyectos/jne.jpg'), alt: 'Letras corpóreas y revestimiento en la zona de ingreso del JNE' },
+      ...galeria('jne-zona-de-ingreso', [
+        'Letras volumétricas "#Más rápido más fácil" frente a los paneles decorativos',
+        'Instalación de las letras volumétricas en la zona de ingreso',
+        'Montaje de los paneles decorativos calados',
+        'Equipo instalando los paneles y las letras',
+        'Paneles calados instalados en la sede Jr. Cuzco',
+      ]),
+    ],
+    resumen: 'Paneles decorativos y letras volumétricas para el área de ingreso de la sede Jr. Cuzco.',
+    descripcion: [
+      'Fabricamos los paneles decorativos y las letras volumétricas del área de ingreso del Jurado Nacional de Elecciones, sede Jr. Cuzco.',
+      'Los paneles de diseño calado y las letras de gran formato refuerzan la identidad institucional y reciben al público con una imagen moderna.',
+    ],
+    alcance: ['Paneles decorativos', 'Letras volumétricas', 'Fabricación', 'Instalación'],
+  },
+  {
+    slug: 'fil-lima-2023', cliente: 'Feria del Libro 2023', trabajo: 'Stands de feria', cat: 'muebles', sector: 'Ferias y eventos', ubicacion: 'Lima', anio: '2023',
     imagen: img('assets/images/Proyectos/proyecto 8.jpeg'),
     galeria: [
       { src: img('assets/images/Proyectos/proyecto 8.jpeg'), alt: 'Stand de Crisol en la Feria Internacional del Libro de Lima' },
       { src: img('assets/images/galeriaproyectos/ferialibros.jpeg'), alt: 'Stand de Inca Books en la Feria del Libro' },
+      ...galeria('fil-lima-2023', [
+        'Montaje de stands en el recinto de la feria',
+        'Estructura del stand de Inca Books durante el montaje',
+        'Stand de Crisol terminado en la Feria del Libro 2023',
+      ]),
     ],
-    resumen: 'Stands para expositores en la Feria Internacional del Libro de Lima.',
+    resumen: 'Stands para expositores de la Feria del Libro de Lima 2023.',
     descripcion: [
-      'Diseñamos y construimos stands para expositores de la Feria Internacional del Libro de Lima 2023, con estanterías, marca iluminada y zonas de atención.',
-      'Los stands se prefabricaron en planta para montarlos en pocas horas y cumplir con los plazos de la feria.',
+      'Fabricamos e instalamos stands para la Feria del Libro 2023, entre ellos los de Crisol e Inca Books, con estanterías, marca y zonas de atención.',
+      'Los stands se prefabricaron en planta para montarlos en el recinto dentro de los plazos de la feria.',
     ],
-    alcance: ['Diseño de stand', 'Fabricación modular', 'Gráfica y marca', 'Montaje y desmontaje'],
+    alcance: ['Fabricación de stands', 'Estanterías', 'Gráfica y marca', 'Montaje'],
   },
   {
-    slug: 'jne-zona-de-ingreso', cliente: 'JNE', trabajo: 'Zona de ingreso', cat: 'identidad', sector: 'Sector público', ubicacion: 'Lima',
-    imagen: img('assets/images/galeriaproyectos/jne.jpg'),
+    slug: 'grupo-mathiesen-oficinas', cliente: 'Grupo Mathiesen', trabajo: 'Oficinas administrativas', cat: 'interiores', sector: 'Corporativo', ubicacion: 'Lima', anio: '2021', superficie: '225 m²',
+    imagen: img('assets/images/Proyectos/proyecto 1.jpg'),
     galeria: [
-      { src: img('assets/images/galeriaproyectos/jne.jpg'), alt: 'Letras corpóreas y revestimiento en la zona de ingreso del JNE' },
+      { src: img('assets/images/Proyectos/proyecto 1.jpg'), alt: 'Estaciones de trabajo en oficina abierta' },
+      { src: img('assets/images/galeriaproyectos/officinas.jpg'), alt: 'Recepción de oficinas administrativas' },
+      ...galeria('grupo-mathiesen-oficinas', [
+        'Recepción con logo Mathiesen y counter blanco',
+        'Escritorio con divisor y pasacables',
+      ]),
     ],
-    resumen: 'Letras corpóreas y revestimiento decorativo para la zona de ingreso.',
+    resumen: 'Mobiliario a medida para 225 m² de oficinas administrativas.',
     descripcion: [
-      'Implementamos la zona de ingreso del Jurado Nacional de Elecciones con letras corpóreas de gran formato y un muro de madera con diseño calado.',
-      'El resultado es un espacio que refuerza la identidad institucional y recibe al público con una imagen moderna.',
+      'Implementamos el mobiliario de las oficinas administrativas del Grupo Mathiesen: recepción con marca, estaciones de trabajo, escritorios y estanterías.',
+      'Las estaciones se fabricaron en serie en nuestra planta para entregar en plazo y con el mismo acabado en toda la oficina.',
     ],
-    alcance: ['Letras corpóreas', 'Revestimiento decorativo', 'Fabricación', 'Instalación'],
+    alcance: ['Recepción', 'Estaciones de trabajo', 'Fabricación en serie', 'Instalación'],
   },
   {
-    slug: 'consultorio-medico', cliente: 'Consultorio médico', trabajo: 'Recepción y sala de espera', cat: 'interiores', sector: 'Salud', ubicacion: 'Lima',
+    slug: 'consultorio-medico', cliente: 'Arqconsa', trabajo: 'Mobiliario para consultorios médicos', cat: 'interiores', sector: 'Salud', ubicacion: 'Lima', anio: '2023', superficie: '58 m²',
     imagen: img('assets/images/galeriaproyectos/Consultorio Medico.jpg'),
     galeria: [
       { src: img('assets/images/galeriaproyectos/Consultorio Medico.jpg'), alt: 'Recepción de consultorio médico con revestimiento de madera' },
+      ...galeria('consultorio-medico', [
+        'Counter de recepción blanco con frente de madera',
+        'Camilla y muebles altos del consultorio',
+        'Sofá de la sala de espera junto al revestimiento de madera',
+        'Escritorio del consultorio',
+      ]),
     ],
-    resumen: 'Recepción cálida y funcional para un consultorio médico.',
+    resumen: 'Recepción, sala de espera y muebles para 58 m² de consultorios médicos.',
     descripcion: [
-      'Diseñamos la recepción y sala de espera de un consultorio médico con revestimientos de madera, iluminación cálida y un counter a medida.',
-      'Buscamos un ambiente que transmita confianza al paciente y sea fácil de mantener en el día a día.',
+      'Implementamos el mobiliario de los consultorios médicos: counter de recepción, sala de espera, camillas empotradas, muebles altos y escritorios.',
+      'Usamos revestimientos de madera y superficies blancas fáciles de limpiar, pensadas para el uso diario en un espacio de salud.',
     ],
-    alcance: ['Diseño de interiores', 'Counter de recepción', 'Revestimientos', 'Instalación'],
+    alcance: ['Counter de recepción', 'Mobiliario de consultorio', 'Revestimientos', 'Instalación'],
+  },
+  {
+    slug: 'sanna-fachada', cliente: 'SANNA', trabajo: 'Diseño de fachada de clínica', cat: 'interiores', sector: 'Salud', ubicacion: 'Lima', anio: '2023', superficie: '115 m²',
+    imagen: foto('sanna-fachada', 1),
+    galeria: galeria('sanna-fachada', [
+      'Render de la fachada propuesta para la clínica SANNA',
+      'Render de la sala de espera con jardín vertical',
+      'Render del pasillo de ingreso con listones de madera',
+    ]),
+    resumen: 'Propuesta de diseño arquitectónico para la fachada de una clínica SANNA.',
+    descripcion: [
+      'Desarrollamos la propuesta de diseño arquitectónico para la fachada de una clínica SANNA, de 115 m².',
+      'Las vistas muestran la fachada con la marca, el pasillo de ingreso con listones de madera y una sala de espera con jardín vertical.',
+    ],
+    alcance: ['Diseño arquitectónico', 'Vistas 3D'],
+  },
+  {
+    slug: 'sanna-centro-obstetrico', cliente: 'SANNA', trabajo: 'Diseño de centro obstétrico', cat: 'interiores', sector: 'Salud', ubicacion: 'Lima', anio: '2021', superficie: '192 m²',
+    imagen: foto('sanna-centro-obstetrico', 1),
+    galeria: galeria('sanna-centro-obstetrico', [
+      'Render del counter de obstetricia con techo de listones iluminados',
+      'Render de una habitación con cama y sofá',
+      'Render de la recepción de obstetricia en tonos rosa y madera',
+      'Render de un pasillo del centro obstétrico',
+    ]),
+    resumen: 'Propuesta de diseño para el centro obstétrico de la clínica SANNA.',
+    descripcion: [
+      'Desarrollamos la propuesta de diseño arquitectónico para el centro obstétrico de la clínica SANNA, de 192 m².',
+      'Las vistas muestran la recepción con counter y techo de listones iluminados, el muro de marca, los pasillos y las habitaciones.',
+    ],
+    alcance: ['Diseño arquitectónico', 'Diseño de interiores', 'Vistas 3D'],
+  },
+  {
+    slug: 'plaza-san-miguel-modulos-totem', cliente: 'Plaza San Miguel', trabajo: 'Módulos informativos y tótem de ingreso', cat: 'identidad', sector: 'Centro comercial', ubicacion: 'San Miguel, Lima', anio: '2023',
+    imagen: foto('plaza-san-miguel-modulos-totem', 1),
+    galeria: galeria('plaza-san-miguel-modulos-totem', [
+      'Módulo de informes con mampara de vidrio y logo de Plaza San Miguel',
+      'Módulo informativo con counter curvo y logo del centro comercial',
+      'Módulo informativo instalado en un pasillo del centro comercial',
+      'Tótem de ingreso vehicular terminado',
+      'Instalación del revestimiento del tótem',
+      'Estructura del tótem de ingreso',
+    ]),
+    resumen: 'Módulos de información y tótem de ingreso vehicular con la marca del centro comercial.',
+    descripcion: [
+      'Fabricamos e instalamos los módulos de información de Plaza San Miguel: counters curvos con el logo del centro comercial y mamparas de vidrio.',
+      'También fabricamos el tótem de ingreso vehicular, desde la estructura hasta el revestimiento con la gráfica de la marca.',
+    ],
+    alcance: ['Módulos de información', 'Tótem de ingreso', 'Fabricación', 'Instalación'],
+  },
+  {
+    slug: 'megaplaza-carritos-feria', cliente: 'Megaplaza', trabajo: 'Carritos para feria', cat: 'muebles', sector: 'Centro comercial', ubicacion: 'Lima', anio: '2021',
+    imagen: foto('megaplaza-carritos-feria', 1),
+    galeria: galeria('megaplaza-carritos-feria', [
+      'Carritos para feria de madera con estructura metálica en forma de casa',
+      'Carrito para feria con ruedas y estructura negra',
+      'Carrito para feria terminado',
+    ]),
+    resumen: 'Carritos para feria con estructura metálica y madera para el centro comercial Megaplaza.',
+    descripcion: [
+      'Fabricamos carritos para feria para el centro comercial Megaplaza.',
+      'Cada carrito combina un mueble de madera con ruedas y una estructura metálica negra en forma de casa.',
+    ],
+    alcance: ['Diseño del mueble', 'Estructura metálica', 'Fabricación en serie'],
+  },
+  {
+    slug: 'edifica-caseta-de-ventas', cliente: 'Edifica', trabajo: 'Caseta de ventas inmobiliaria', cat: 'muebles', sector: 'Inmobiliario', ubicacion: 'Lima', anio: '2018', superficie: '50 m²',
+    imagen: foto('edifica-caseta-de-ventas', 1),
+    galeria: galeria('edifica-caseta-de-ventas', [
+      'Sala de estar con sillones amarillos y muro de madera iluminado',
+      'Mesa de atención con sillas de cuero en la caseta de ventas',
+      'Mueble con pantalla y muro de listones iluminado',
+      'Sala con mueble bajo de madera',
+      'Recepción blanca de la caseta de ventas',
+      'Exhibición de muestras de acabados',
+    ]),
+    resumen: 'Mobiliario para la caseta informativa de una promoción inmobiliaria de Edifica.',
+    descripcion: [
+      'Implementamos el mobiliario de la caseta informativa de una promoción inmobiliaria de Edifica, de 50 m².',
+      'Recepción, mesas de atención, sala de estar, mueble para pantalla y exhibición de acabados, con muros de madera iluminados.',
+    ],
+    alcance: ['Recepción', 'Mesas de atención', 'Sala de estar', 'Instalación'],
+  },
+  {
+    slug: 'sanna-oficinas-javier-prado', cliente: 'SANNA', trabajo: 'Oficinas del anexo Javier Prado', cat: 'muebles', sector: 'Salud', ubicacion: 'Javier Prado, Lima', anio: '2023', superficie: '60 m²',
+    imagen: foto('sanna-oficinas-javier-prado', 1),
+    galeria: galeria('sanna-oficinas-javier-prado', [
+      'Estaciones de trabajo blancas con cajoneras',
+      'Escritorios lineales junto a las ventanas',
+      'Escritorio con tablero de vidrio y cajonera',
+      'Escritorio con tablero de vidrio junto a la ventana',
+    ]),
+    resumen: 'Mobiliario de oficina para 60 m² en el anexo Javier Prado de SANNA.',
+    descripcion: [
+      'Fabricamos e instalamos el mobiliario de las oficinas SANNA sede Javier Prado, de 60 m².',
+      'Estaciones de trabajo blancas, escritorios lineales y cajoneras, con divisores de vidrio.',
+    ],
+    alcance: ['Estaciones de trabajo', 'Cajoneras', 'Fabricación', 'Instalación'],
+  },
+  {
+    slug: 'ghl-hoteles-oficinas', cliente: 'GHL Hoteles', trabajo: 'Diseño de oficinas', cat: 'interiores', sector: 'Corporativo', ubicacion: 'Lima', anio: '2023', superficie: '25 m²',
+    imagen: foto('ghl-hoteles-oficinas', 1),
+    galeria: galeria('ghl-hoteles-oficinas', [
+      'Render de la oficina con estaciones de trabajo en L',
+      'Render de las estaciones de trabajo junto a la ventana',
+      'Render del muro con muebles altos y escritorios',
+    ]),
+    resumen: 'Propuesta de diseño para 25 m² de oficinas de GHL Hoteles.',
+    descripcion: [
+      'Desarrollamos la propuesta de diseño de oficinas para GHL Hoteles, de 25 m².',
+      'Las vistas muestran estaciones de trabajo continuas en madera, muebles altos y piso de madera para aprovechar al máximo el espacio.',
+    ],
+    alcance: ['Diseño de interiores', 'Diseño de mobiliario', 'Vistas 3D'],
+  },
+  {
+    slug: 'muebles-para-el-hogar', cliente: 'Clientes residenciales', trabajo: 'Muebles para el hogar y dormitorio principal', cat: 'muebles', sector: 'Residencial', ubicacion: 'Lima',
+    imagen: foto('muebles-para-el-hogar', 1),
+    galeria: galeria('muebles-para-el-hogar', [
+      'Render de dormitorio principal con escritorio flotante y repisas iluminadas',
+      'Dormitorio principal terminado con cabecera y repisas de madera',
+    ]),
+    resumen: 'Diseño y fabricación de dormitorios, escritorios, centros de entretenimiento y cocinas.',
+    descripcion: [
+      'Diseñamos y fabricamos muebles para el hogar: dormitorios, escritorios, muebles de TV, centros de entretenimiento y cocinas.',
+      'En el dormitorio principal integramos la cabecera, el escritorio flotante y repisas con iluminación, del diseño en 3D a la instalación.',
+    ],
+    alcance: ['Diseño 3D', 'Fabricación a medida', 'Instalación'],
   },
 ];
 

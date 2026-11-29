@@ -20,8 +20,9 @@ const ficha = [
   ['badge', 'Servicio', categorias[p.cat]],
   ['users', 'Sector', p.sector],
   ['pin', 'Ubicación', p.ubicacion],
+  ...(p.superficie ? [['ruler', 'Superficie', p.superficie]] : []),
   ...(p.anio ? [['clock', 'Año', p.anio]] : []),
-] as [('building' | 'badge' | 'users' | 'pin' | 'clock'), string, string][];
+] as [('building' | 'badge' | 'users' | 'pin' | 'ruler' | 'clock'), string, string][];
 ---
 <Base title={`${p.cliente}: ${p.trabajo}`} description={p.resumen} image={p.imagen}>
   <PageHero title={p.trabajo} eyebrow={p.cliente} image={p.imagen} text={p.resumen} crumbs={[{ t: 'Proyectos', h: '/proyectos' }, { t: p.cliente }]}>
