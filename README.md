@@ -13,9 +13,10 @@ Mantiene la identidad actual: azul `#0072DD`, grafito `#191A1C`, blanco y tipogr
 
 ```bash
 npm install
-npm run assets      # descarga logo, imágenes, video y brochure desde gproyectarq.com a public/assets
 npm run dev         # http://localhost:4321
 ```
+
+Logo, imágenes y video están versionados en `public/assets/`. `npm run assets` solo hace falta para recuperar un archivo borrado desde gproyectarq.com.
 
 El contenido (servicios, proyectos, equipo, contacto, redes) se edita en `src/data/site.ts`.
 Cada proyecto agregado ahí genera su página en `/proyectos/<slug>`.
@@ -63,6 +64,6 @@ src/
   pages/index.astro   # landing
   styles/global.css   # tema de marca (Tailwind)
 scripts/
-  fetch-assets.mjs    # baja los assets de la web actual
+  fetch-assets.mjs    # recupera assets faltantes desde gproyectarq.com
   serve.mjs           # servidor Node para Hostinger (opción B)
 ```

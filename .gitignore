@@ -3,5 +3,3 @@ dist/
 .astro/
 .env
 .DS_Store
-# Los assets originales se descargan con `npm run assets`
-public/assets/
